@@ -1,0 +1,16 @@
+Coefficient identities verified through order 12 for one factor and 4 for two.
+Reciprocal Newton means verified in both pole models for n = 2, 3, 9, 16, 31.
+Finite Euler sections with d = 1, n = 9 and cutoff 512.
+Zeta section P(97/100) = 0.079552583652537321683285
+Zeta section P(49/50)  = -0.013376211342172391219210
+The zeta section has one simple real zero in (97/100, 49/50).
+Its value rounded to 24 decimal places is 0.978612342038368272584867
+The nonprincipal character section modulo 4 has no zero on |z| <= 49/50.
+With complex coefficient errors <= 2^(-11), the k = 50 test set
+still contains a zeta section zero and no character section zero.
+All checks passed.
+
+zetapoints 16 isolated roots. Within 4/5 and 1: 2 16
+Largest Rouche ratio (rounded): 0.065954
+betapoints 16 isolated roots. Within 4/5 and 1: 0 4
+Largest Rouche ratio (rounded): 0.095152

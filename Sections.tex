@@ -1,0 +1,1644 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=29mm,bottom=28mm,noheadfoot]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,booktabs,tabularx,tikz}
+\usepackage{helvet}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{blue}{HTML}{174862}
+\definecolor{sea}{HTML}{096E67}
+\definecolor{ink}{HTML}{152838}
+\definecolor{aside}{HTML}{466072}
+\usepackage[hidelinks,bookmarksopen=true]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=blue,linkcolor=blue,
+ pdftitle={Zeros of polynomial approximations to Euler products and Dirichlet series},
+ pdfauthor={Jonathan Radeck (project lead), with GPT-6.3 Astra in Codex}}
+\pagestyle{empty}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3.3pt plus 0.6pt minus 0.5pt}
+\linespread{1.21}
+\setlength{\emergencystretch}{1em}
+\setlength{\tabcolsep}{6pt}
+\raggedbottom
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+
+
+\newcommand{\role}[1]{\par\noindent\textcolor{sea}{\sffamily\bfseries #1}\enspace}
+\newcommand{\scap}[1]{\textcolor{sea}{\sffamily\bfseries\small #1}}
+\newcommand{\parthead}[2]{\clearpage\pdfbookmark[1]{#2}{pg#1}%
+\noindent{\color{sea}\sffamily\bfseries\large #1}\quad
+{\color{blue}\sffamily\bfseries\LARGE #2}\par\nobreak\vspace{6pt}}
+\newcommand{\Note}[1]{\par\noindent{\small\color{aside}#1\par}}
+\newtheoremstyle{ourthm}{8pt}{5pt}{\itshape}{}{\color{blue}\bfseries}{.}{.45em}{}
+\theoremstyle{ourthm}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\renewcommand{\proofname}{\textcolor{blue}{Proof}}
+
+\definecolor{rust}{HTML}{B14824}
+\definecolor{pale}{HTML}{CDD9DD}
+\definecolor{wash}{HTML}{EFF6F5}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\crit}{\mathcal C}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\code}[1]{{\small\texttt{\detokenize{#1}}}}
+\newcommand{\proofmark}{\hfill\(\square\)}
+\newcommand{\sect}{\mathsf T}
+\begin{document}
+\setlength{\abovedisplayskip}{7.5pt plus 2pt minus 1.5pt}
+\setlength{\belowdisplayskip}{7.5pt plus 2pt minus 1.5pt}
+\color{ink}
+
+\pdfbookmark[1]{Continuation and zero location}{pg1}
+\noindent\scap{ANALYTIC NUMBER THEORY}\hspace{9pt}{\color{aside}\sffamily\small 31 December 2026}
+\par\vspace{6pt}
+{\raggedright\noindent\fontsize{24.5}{28}\selectfont\bfseries\color{blue}%
+Zeros of polynomial approximations\\
+to Euler products and Dirichlet series\par}
+\vspace{7pt}
+\noindent\textbf{Jonathan Radeck}\enspace{\color{aside}Project lead \enspace / \enspace @JonRad2001}\\
+{\small\color{aside}Developed by GPT-6.3 Astra in Codex. Section~\hyperlink{page.22}{22} records the contributions.}
+\vspace{8pt}
+
+\noindent\textbf{Abstract.}
+Let a nonzero Dirichlet series converge absolutely for $\Rea s>1$.
+We construct polynomials $G_N$ from its coefficients up to $N^4$.
+The sum extends holomorphically to $\Rea s>0$ if and only if
+$G_N$ has $o(\log N)$ zeros, with multiplicity, on every compact
+subset of this half-plane disjoint from $\Rea s=1/2$. Replacing
+this bound by eventual absence of zeros characterizes continuation
+with all zeros on the line. Dyadic $N$ suffice. No test on the line
+and no growth hypothesis on a continuation are needed.
+We reflect local logarithmic potentials and invert a sequence of
+Gaussian sums. A separate disk criterion for rank-one Euler products
+allows arbitrary coefficient errors tending uniformly to zero.
+Both exclusion tests specialize to the regular Hecke assertion H2
+of Open Math Agents. The assertion itself remains open.
+
+\role{1\quad Continuation and zero location.}Write
+\[
+ \Omega=\{s\in\C:\Rea s>0\},\qquad \tau=1/2,\qquad
+ \Lambda=\{s\in\C:\Rea s=\tau\}.
+\]
+A zero of an approximating polynomial may reflect a genuine zero
+of a holomorphic continuation. A collection of zeros may instead signal
+that no such continuation exists on the proposed domain. Can one
+distinguish the two possibilities without examining any roots on
+$\Lambda$, even when a singularity lies precisely on that line?
+
+Theorem~\ref{gauss:criterion} gives an affirmative answer. If the sum
+already extends to the right of that line, even a single singularity
+on it forces logarithmically many polynomial zeros along a subsequence
+in a fixed compact set strictly to its left. That set can be chosen
+inside any prescribed neighbourhood of the singularity
+(Sections~\hyperlink{page.17}{17}--\hyperlink{page.21}{21}).
+
+The key issue is how to cross a line on which no counts are known.
+Gaussian smoothing gives a quadratic upper bound for logarithmic
+growth. Reflection across the line replaces it locally by an odd
+function with a controlled third derivative. The resulting strict
+improvement allows a series of dyadic samples to be summed and
+inverted across the line.
+
+We begin with finite Euler products, for which a circle of convergence
+gives an elementary obstruction. Both tests fix the compact set before
+letting the index grow. Each threshold may depend on the set and the data.
+A finite list of successful tests does not establish either criterion.
+
+\par\vspace{12pt}\noindent{\small\sffamily
+\hyperlink{page.2}{Euler products\enspace 2--12}\quad
+\hyperlink{page.13}{Gaussian sums\enspace 13--21}\quad
+\hyperlink{page.22}{Scope and references\enspace 22--23}}\par
+
+\parthead{2}{Two polynomial tests}
+
+\role{Sections in a disk.}Let $K$ be a number field and $S$ a finite
+set of finite places. Write $q_v$ for the absolute norm of the prime ideal
+at $v$. Given $b_v\in\C$ with $|b_v|\le1$ for $v\notin S$, set
+\[
+ L(s)=\prod_{v\notin S}(1-b_vq_v^{-s})^{-1}\qquad(\Rea s>1).
+\]
+Fix an integer $d\ge1$. Write $\sect_n$ for Taylor truncation at zero
+through degree $n$ and put
+\[
+ a=4d+4,\qquad s(z)=a\,\frac{1+z}{1-z},\qquad Y_n=2^{\lceil n/d\rceil}.
+\]
+The polynomial and the real function governing the test are
+\begin{equation}\label{construct}
+ P_n(z)=\sect_n\!\!\prod_{\substack{v\notin S\\q_v\le Y_n}}\!
+ (1-b_vq_v^{-s(z)})^{-1},\qquad
+ g(z)=2a(1-|z|^2)-|1-z|^2 .
+\end{equation}
+\begin{theorem}\label{main}
+$L$ extends holomorphically to $\Rea s>0$ with every zero there on
+$\Rea s=1/2$ if and only if, for every integer $k\ge2$, all sufficiently
+large $n$ satisfy
+\begin{equation}\label{test}
+ P_n(z)\ne0\quad(z\in E_k),\qquad
+ E_k=\{z:|z|\le1-1/k,\ |g(z)|\ge1/k\}.
+\end{equation}
+One may replace $P_n$ by any $Q_n$ of degree at most $n$ such that
+$\max_{0\le j\le n}|[z^j](Q_n-P_n)|\to0$.
+\end{theorem}
+
+\role{Gaussian sums in the half-plane.}The same $L$ is an absolutely
+convergent Dirichlet series on $\Rea s>1$. Section~\hyperlink{page.13}{13} treats any
+nonzero such series, using Gaussian weights and Taylor truncation in
+$s$ itself. This time one counts roots in compact sets
+$E\subset\Omega\setminus\Lambda$. The table compares the two tests for the same Euler data.
+All counts include multiplicity.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+& Disk sections & Gaussian sections\\
+\midrule
+Polynomial & $P_n$ in $z$ & $G_N$ in $s$\\
+Local norms used & $q_v\le 2^{\lceil n/d\rceil}$ & $q_v\le N^4$\\
+Coefficient tolerance & $o(1)$ & $\exp(-(\log N)^2)$\\
+Continuation alone & $o(n)$ roots in each $E_k$ & $o(\log N)$ roots in each $E$\\
+Zeros confined to $\Lambda$ & Eventually none in each $E_k$ & Eventually none in each $E$\\
+Sufficient indices & $n=j^2$ & $N=2^m$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The zero-location assertion includes continuation. The disk counts
+follow from Sections~\hyperlink{page.5}{5}--\hyperlink{page.7}{7}. In particular, if continuation fails, the
+number of roots of $P_n$ in some fixed $E_k$ is at least $cn$ for $c>0$
+along a subsequence. If it holds, the counts in each $E_k$ remain
+bounded. Both tolerances apply to the final polynomial coefficients.
+
+\role{Why sections?}The finite product in \eqref{construct} is itself
+zero-free for $|z|<1$, since $|b_v q_v^{-s(z)}|<1$. Truncation produces
+roots whose limits can detect an obstruction to continuation.
+
+\parthead{3}{The circle and the quantifiers}
+
+Write $\D=\{z:|z|<1\}$. The change of variable in \eqref{construct}
+maps $\D$ bijectively onto $\Rea s>0$. Indeed,
+\begin{equation}\label{map}
+ z(s)=\frac{s-a}{s+a},\qquad
+ \Rea s(z)=a\,\frac{1-|z|^2}{|1-z|^2},\qquad
+ g(z)=2|1-z|^2\bigl(\Rea s(z)-\tfrac12\bigr).
+\end{equation}
+Thus the critical line corresponds to the circle
+\[
+ \crit=\{z\in\D:g(z)=0\}
+ =\left\{z:\left|z-\frac1{2a+1}\right|=\frac{2a}{2a+1}\right\}
+ \setminus\{1\}.
+\]
+Its centre is displaced from zero. This displacement is essential to
+the argument. A whole circle $|z|=R$ with $0<R<1$ cannot lie in $\crit$.
+
+\begin{center}
+\begin{minipage}{0.46\linewidth}\centering
+\begin{tikzpicture}[x=2.99cm,y=2.99cm,font=\small]
+ \fill[wash] (0.1111111,0) circle[radius=0.8888889];
+ \draw[pale,thin] (-1.09,0)--(1.09,0) (0,-1.06)--(0,1.06);
+ \draw[aside,line width=.65pt] (0,0) circle[radius=1];
+ \draw[sea,line width=1.15pt] (0.05882353,0) circle[radius=.94117647];
+ \draw[blue,densely dashed,line width=.75pt] (.11111111,0) circle[radius=.88888889];
+ \fill[ink] (0,0) circle[radius=1.45pt] node[below right] {$0$};
+ \fill[white,draw=ink,line width=.7pt] (1,0) circle[radius=2pt];
+ \node[ink,right=3pt] at (1,0) {$1$};
+ \fill[sea] (-.88235294,0) circle[radius=1.8pt];
+ \fill[blue] (-.77777778,0) circle[radius=1.8pt];
+ \draw[sea,thin] (-.88235294,0)--(-.61,.34)--(-.53,.34)
+    node[right,inner sep=2pt] {$-\frac{15}{17}$};
+ \draw[blue,thin] (-.77777778,0)--(-.55,-.34)--(-.47,-.34)
+    node[right,inner sep=2pt] {$-\frac79$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}
+\scap{Figure 1\quad The disk for $a=8$}\par
+\small
+\noindent The centre corresponds to $s=8$. The lines $\Rea s=\sigma$ map to circles tangent at~$1$.
+\par\medskip
+\begin{tabular}{@{}cll@{}}
+\toprule
+$\sigma$&Left endpoint&Curve\\
+\midrule
+$0$&$-1$&{\color{aside}Unit circle}\\
+$1/2$&$-15/17$&{\color{sea}Critical circle}\\
+$1$&$-7/9$&{\color{blue}Dashed circle}\\
+\bottomrule
+\end{tabular}
+\par\medskip
+\noindent The shaded region is the domain of absolute convergence
+guaranteed for all the data.
+\end{minipage}
+\end{center}
+
+\role{Interior limits.}The compact sets $E_k$ increase and their interiors
+cover $\D\setminus\crit$. If \eqref{test} fails for infinitely many $n$
+at one $k$, compactness gives a limit of roots in $E_k$. Conversely,
+any limit $z_\ast\in\D\setminus\crit$ of roots with indices tending to
+infinity lies in the interior of some $E_k$. Theorem~\ref{main} therefore
+asks precisely that all interior subsequential zero limits lie in $\crit$.
+
+\role{Order of the tests.}The condition is
+$\forall k\ge2\ \exists N\ \forall n\ge N$. The threshold may depend on
+$k$, the Euler data and $d$. Increasing the fixed $d$ reduces the exponential
+rate of the norm cutoff and moves the centre $a$ farther right. The proof
+requires no estimates uniform in $d$.
+
+\role{The first section.}For the zeta data $K=\Q$, $S=\varnothing$,
+$b_p=1$ and $d=1$, the cutoff at $n=1$ keeps only $p=2$. With
+$s(0)=8$ and $s'(0)=16$ we obtain
+\[
+ P_1(z)=\frac{256}{255}
+ \left(1-\frac{16\log2}{255}\,z\right).
+\]
+Its only zero is outside $\D$. The pole that precludes continuation
+will eventually force \emph{all} the zeros into $E_5$ (Section~\hyperlink{page.11}{11}).
+
+\parthead{4}{From finite products to Taylor coefficients}
+
+All powers $q^{-s}$ mean $\exp(-s\log q)$ with the real logarithm.
+At most $[K:\Q]$ primes lie above each rational prime $p$, and their norms
+are at least $p$. Hence $\sum_{v\notin S} q_v^{-\sigma}<\infty$ for
+$\sigma>1$. On $\Rea s\ge\sigma$ the series
+\begin{equation}\label{logs}
+ \ell(s)=\sum_{v\notin S}\sum_{h\ge1}
+       \frac{b_v^h q_v^{-hs}}{h}
+\end{equation}
+converges absolutely and uniformly, since the inner absolute sum is at most
+$2q_v^{-\sigma}$. Exponentiation gives $L=\exp\ell$, holomorphic and
+nonvanishing on $\Rea s>1$. Finite subsums over places converge as a net
+ordered by inclusion, so the product has this same unordered limit.
+
+\begin{lemma}\label{approx}
+Write $f(z)=L(s(z))=\sum_{j\ge0}c_jz^j$ near zero. Then $c_0\ne0$ and,
+with $M=\sum_{v\notin S}q_v^{-2}$,
+\[
+ \max_{0\le j\le n}\bigl|[z^j]P_n-c_j\bigr|
+ \le 2M\ee^{2M}(3/4)^n .
+\]
+\end{lemma}
+\begin{proof}
+On $|z|\le1/3$, \eqref{map} gives $\Rea s(z)\ge a/2=2d+2$.
+The tail of \eqref{logs} omitted by the cutoff is bounded by
+\[
+ 2\sum_{\substack{v\notin S\\q_v>Y_n}}q_v^{-2d-2}
+ \le 2M Y_n^{-2d}\le 2M\,4^{-n}.
+\]
+Let $u$ denote the full sum \eqref{logs} at $s(z)$ and $v$ its
+restriction to norms at most $Y_n$. Both lie in the closed disk of
+radius $2M$ about zero. The segment between them stays in that disk,
+where the derivative of the exponential has modulus at most $\ee^{2M}$.
+Thus the difference between $f$ and the finite product before truncation
+satisfies
+\[
+ |\ee^u-\ee^v|
+ =\left|(u-v)\int_0^1\ee^{v+x(u-v)}\,dx\right|
+ \le\ee^{2M}|u-v|\le 2M\ee^{2M}4^{-n}.
+\]
+For $j\le n$ truncation keeps coefficient $j$. Cauchy's estimate
+multiplies the bound by $3^j\le 3^n$, proving the lemma.
+\end{proof}
+
+\role{Computing one row.}Start with $U=1$. At a retained place put
+$q=q_v$, $b=b_v$ and $x=2a\log q$. Write
+$q^{-s(z)}=q^{-a}D(z)$, where $D(z)=\exp(-xz/(1-z))=\sum e_j z^j$.
+Since $(1-z)^2 D'=-xD$, we have $e_0=1$, $e_1=-x$ and
+\begin{equation}\label{rec}
+ (j+1)e_{j+1}=(2j-x)e_j-(j-1)e_{j-1}\qquad(j\ge1).
+\end{equation}
+For $V=U/(1-bq^{-a}D)$ the coefficient equation is triangular,
+\begin{equation}\label{tri}
+ (q^a-b)V_j=q^a U_j+b\sum_{\ell=1}^j e_\ell V_{j-\ell}
+       \qquad(0\le j\le n).
+\end{equation}
+Here $q^a-b\ne0$. Replace $U$ by $\sect_n V$ and repeat. The final
+$U$ is $P_n$. No coefficient requires a value of $L$ outside $\Rea s>1$.
+
+\parthead{5}{When the radius falls short}
+
+For exact sections at finite radius, the classical Jentzsch--Szeg\H{o} theorem provides
+a subsequence of equidistributed zeros \cite{J,S,F}. Here every row may
+use different low-order coefficients. The following formulation specifies which indices work.
+For a holomorphic germ $f=\sum c_j z^j$ at zero, let $R$ be its Taylor
+radius. Assume $c_0\ne0$. Let
+\begin{equation}\label{array}
+ Q_n=\sect_n f+U_n,\qquad \deg U_n\le n,\qquad
+ U_n\longrightarrow0\quad\text{locally uniformly in }\D .
+\end{equation}
+Write $p_{n,j}=[z^j]Q_n$. A maximum coefficient error $\epsilon_n\to0$
+suffices for \eqref{array}, since $\sup_{|z|\le r}|U_n(z)|\le
+\epsilon_n/(1-r)$ for $r<1$. In particular Lemma~\ref{approx} permits
+the use of \eqref{array} for any polynomials in Theorem~\ref{main}.
+
+\begin{theorem}[Stable Jentzsch--Szeg\H{o} statement]\label{js}
+If $c_0\ne0$ and \eqref{array} holds, $Q_n\to f$ locally uniformly on $|z|<\min(R,1)$.
+If $R<1$, take any subsequence with $|c_n|^{1/n}\to R^{-1}$.
+Along it, $\deg Q_n=n$ eventually and the roots, counted with
+multiplicity, satisfy
+\begin{equation}\label{weak}
+ \frac1n\sum_{Q_n(w)=0}\delta_w
+ \ \Longrightarrow\ \frac1{2\pi}\int_0^{2\pi}\delta_{R\ee^{\ii t}}\,dt .
+\end{equation}
+Here $\delta_w$ denotes point mass at $w$ and the convergence is weak
+against bounded continuous functions. Such a subsequence always exists
+when $R<1$.
+\end{theorem}
+
+\noindent\textit{\textcolor{blue}{Proof.}}
+Local convergence follows by addition. Now assume $R<1$ and choose the
+indicated indices by Cauchy--Hadamard. For any $R<r<1$, Cauchy's
+estimate gives $|[z^n]U_n|=o(r^{-n})$, exponentially smaller than
+$|c_n|$. Hence $|p_{n,n}|^{1/n}\to R^{-1}$. Also $p_{n,0}\to c_0\ne0$.
+
+\role{Radial concentration.}Write $Q_n(z)=p_{n,0}\prod_{j=1}^n(1-\alpha_j z)$,
+so the roots are $w_j=1/\alpha_j$. The $\alpha_j$ are uniformly bounded
+by local convergence on a small closed disk on which $f$ never vanishes.
+Comparison of the leading coefficients gives
+\begin{equation}\label{meanlog}
+ \frac1n\sum_{j=1}^n\log(R|\alpha_j|)
+  =\frac1n\log\frac{R^n|p_{n,n}|}{|p_{n,0}|}\longrightarrow0 .
+\end{equation}
+Jensen's formula for polynomials gives the bound
+\begin{equation}\label{jensen}
+ |p_{n,0}|\prod_{j=1}^n\max(1,R|\alpha_j|)
+ \le \max_{|z|=R}|Q_n(z)| .
+\end{equation}
+Indeed, with $z=R u$, replace each factor $1-\beta u$ with $|\beta|>1$
+by $\overline\beta-u$. The modulus on $|u|=1$ is unchanged. The maximum
+principle applied at $u=0$ gives \eqref{jensen}, even for boundary roots.
+
+\role{Size on the circle.}For every $\epsilon>0$ we have $|c_j|R^j\le C_\epsilon(1+\epsilon)^j$ by
+Cauchy--Hadamard. On $|z|=R$, $U_n=o(1)$ uniformly, so
+\[
+ \max_{|z|=R}|Q_n(z)|\le
+ C_\epsilon(n+1)(1+\epsilon)^n+o(1).
+\]
+
+\parthead{6}{From radii to angles}
+
+Taking logarithms in \eqref{jensen}, dividing by $n$ and letting
+$\epsilon\downarrow0$ shows that the mean of $\log^+(R|\alpha_j|)$
+tends to zero. Since $|t|=2\max(t,0)-t$, \eqref{meanlog} yields
+\begin{equation}\label{radial}
+ \frac1n\sum_{j=1}^n\big|\log(R|\alpha_j|)\big|\longrightarrow0.
+\end{equation}
+By Markov's inequality all but $o(n)$ roots lie in any fixed open annulus about
+$|z|=R$. No convergence of the Taylor series on that circle was assumed.
+
+\role{Angular distribution.}For each fixed integer $m\ge1$, logarithmic
+differentiation of the factorization near zero gives
+\[
+ \sum_{j=1}^n\alpha_j^m=-[z^{m-1}]\frac{Q_n'(z)}{Q_n(z)}=O_m(1).
+\]
+The bound follows by uniform convergence on a sufficiently small circle
+and Cauchy's formula. These are Newton sums for the reciprocal roots.
+Write $w_j=|w_j|\ee^{\ii\theta_j}$. By \eqref{radial} and the uniform
+bound on $|\alpha_j|$,
+\[
+ \left|\frac1n\sum_j\ee^{-\ii m\theta_j}
+ -\frac{R^m}n\sum_j\alpha_j^m\right|
+ \le\frac1n\sum_j\big|1-(R|\alpha_j|)^m\big|\longrightarrow0 .
+\]
+Indeed, near $R|\alpha_j|=1$ every summand is small, and only $o(n)$
+bounded terms remain. Conjugation handles the other sign. Thus every
+nonconstant Fourier moment tends to zero. To pass to continuous periodic functions, convolve with
+\[
+ K_h(t)=\frac1h\left|\sum_{\ell=0}^{h-1}\ee^{\ii\ell t}\right|^2
+ \qquad(h\ge1)
+\]
+using normalized angular measure. Each $K_h$ is nonnegative, integrates
+to one by orthogonality and is $O_\delta(1/h)$ for $\delta\le |t|\le\pi$
+by geometric summation. For a continuous periodic function $\varphi$, the differences
+$\varphi(x-t)-\varphi(x)$ are uniformly small for small $t$. The last bound controls
+the remaining integral. Thus the convolutions, all trigonometric
+polynomials, tend uniformly to $\varphi$. This gives the uniform angular law.
+
+For any bounded continuous test function on $\C$, replacing $w_j$ by
+$R\ee^{\ii\theta_j}$ changes its average by $o(1)$, by uniform
+continuity on a compact annulus and \eqref{radial} outside it. This proves
+\eqref{weak} and completes the proof of Theorem~\ref{js}.\proofmark
+
+\role{An arc count.}For $0<r_-<R<r_+$ and any arc $I$ of angular length
+$|I|$, the number of roots with $r_-<|w|<r_+$ and $\arg w\in I$ is
+$n|I|/(2\pi)+o(n)$ on these indices. Continuous upper and lower
+approximations of the arc indicator suffice, since its endpoints have
+zero angular measure.
+
+\role{Nearly leading coefficients.}The conclusion \eqref{weak} still
+holds if $m=m(n)\le n$, $m/n\to1$ and $|c_m|^{1/m}\to R^{-1}$.
+Indeed $R^m|p_{n,m}|=\exp(o(n))$ as in Section~\hyperlink{page.5}{5}. In particular
+$D_n=\deg Q_n$ lies between $m$ and $n$ eventually. For the $D_n$
+reciprocal roots, \eqref{jensen} gives
+$\prod_j\max(1,R|\alpha_j|)=\exp(o(n))$.
+
+\parthead{7}{Proof of the disk criterion}
+
+To finish the nearly leading case, fix $0<\delta<1$ and let $b$ count
+the indices with $R|\alpha_j|\le1-\delta$. Each term in the elementary
+symmetric sum of order $m$ uses at least $(b-(n-m))_+$ such factors.
+Consequently
+\[
+ \frac{R^m|p_{n,m}|}{|p_{n,0}|}
+ \le\binom nm (1-\delta)^{(b-(n-m))_+}
+ \prod_{j=1}^{D_n}\max(1,R|\alpha_j|).
+\]
+Here $t_+=\max(t,0)$. For $\ell=n-m=o(n)$ the bound
+$\binom n\ell\le(\ee n/\ell)^\ell$ when $\ell>0$ gives
+$\binom nm=\exp(o(n))$. Hence $b=o(n)$. The product bound also gives
+$o(n)$ indices with $R|\alpha_j|\ge1+\delta$. This proves radial
+concentration. The angular argument applies unchanged as $D_n/n\to1$.
+
+\role{Proof of Theorem~\ref{main}.}By Lemma~\ref{approx} any allowed
+perturbation $Q_n$ of $P_n$ satisfies \eqref{array} for $f=L\circ s$.
+
+The germ extends holomorphically to $\D$
+exactly when $R\ge1$. Such an extension gives $H(s)=f(z(s))$ on
+$\Rea s>0$. It agrees with $L$ near $a$ and hence on the connected
+half-plane $\Rea s>1$ by the identity theorem. Conversely a holomorphic
+extension $H$ of $L$ gives the extension $H\circ s$ of the germ.
+
+Suppose $R<1$. The positive real point $R$ has
+$g(R)=(1-R)(2a(1+R)-(1-R))>0$. Choose $k$ so large that $R$ lies
+inside $E_k$. A small annular sector about that point then lies inside
+$E_k$ as well. The arc count in Section~\hyperlink{page.6}{6} gives at least $c n$ roots in
+$E_k$ for some $c>0$ along the subsequence of Theorem~\ref{js}.
+This contradicts eventual exclusion.
+
+Suppose $R\ge1$. If $f$ has a
+zero $z_0\in\D\setminus\crit$ of multiplicity $m$, choose a closed disk
+about $z_0$ inside some $E_k$ containing no other zero and with
+zero-free boundary. The minimum of $|f|$ on that boundary is positive.
+By local uniform convergence, $|Q_n-f|<|f|$ there for all sufficiently
+large $n$. Rouch\'e's theorem gives exactly $m$ zeros of $Q_n$ inside,
+with multiplicity. A small disk also recovers the multiplicity at a zero on $\crit$. Covering any compact subset
+of $\D$ with finitely many disks with zero-free boundaries shows that
+its root count is $O(1)$.
+
+Finally, if $R\ge1$ and all zeros of $f$ lie on $\crit$, then
+$\min_{E_k}|f|>0$ for every $k$. Local uniform convergence proves
+\eqref{test}. By \eqref{map} this completes both directions of
+Theorem~\ref{main}.\proofmark
+
+\role{Testing fewer rows.}One may restrict \eqref{test} to any increasing
+sequence $n_j$ with $n_{j+1}/n_j\to1$, for example $n_j=j^2$. If $R<1$,
+take each Cauchy--Hadamard index $m$ to the next tested $n_j\ge m$.
+Then $m/n_j\to1$ and the nearly leading case supplies the same sector
+count on a subsequence. For $R\ge1$ the proof works on every subsequence.
+
+\role{Other allowed zero sets.}The proof yields a general statement for
+any germ and polynomials as in Theorem~\ref{js}. Let $F$ be relatively
+closed in $\D$ and contain no entire circle $|z|=r$, $0<r<1$. Then
+$f$ extends holomorphically to $\D$ with zeros confined to $F$ if and
+only if every compact subset of $\D\setminus F$ is eventually free of
+zeros of $Q_n$. For $R<1$ choose any point of $|z|=R$ outside $F$.
+Its sufficiently small closed neighbourhood misses $F$ and contains an
+annular sector of positive angle. For $R\ge1$ the same small-disk and
+minimum-modulus arguments apply.
+
+The restriction on $F$ is sharp. If $F$ contains $|z|=r<1$ with $r>0$,
+take $f(z)=1/(1-z/r)$. Its exact sections have all their zeros on that
+circle, but the pole at $r$ prevents continuation to $\D$.
+
+\parthead{8}{A two-moment test for the critical circle}
+
+There is a shorter route from \eqref{radial} to the contradiction in
+Section~\hyperlink{page.7}{7} for the specific set $\crit$. It also gives an explicit
+lower bound on the fraction of excluded roots. For $\alpha\in\C$ set
+\begin{equation}\label{q}
+ \mathcal Q(\alpha)=(2a-1)|\alpha|^2+2\Rea\alpha-(2a+1)
+ =|\alpha|^2 g(1/\alpha)\qquad(\alpha\ne0).
+\end{equation}
+Use $\langle X\rangle=n^{-1}\sum_{j=1}^n X_j$ and write
+$\Pr$ for the fraction of indices satisfying a condition.
+
+\begin{lemma}\label{finite}
+Let $|\alpha_j|\le M$ for a nonempty finite list. Fix
+$1<u<\rho$ and put
+\[
+ B=(2a-1)M^2+2M+2a+1 .
+\]
+Suppose the second moment and the lower tail satisfy
+\[
+ \langle\mathcal Q^2\rangle\ge\tfrac32\rho^2,\qquad
+ \Pr(|\alpha|<u)\le\frac{\rho^2}{2B^2}.
+\]
+The proportion meeting both cutoffs satisfies
+\[
+ \Pr\bigl(|\alpha|\ge u,\ |\mathcal Q(\alpha)|\ge\rho/2\bigr)
+ \ge \frac{3\rho^2}{4B^2}.
+\]
+\end{lemma}
+\begin{proof}
+Denote the fraction on the left by $p$. Since $|\mathcal Q|\le B$,
+\[
+ \tfrac32\rho^2\le\langle\mathcal Q^2\rangle
+ \le \tfrac14\rho^2+B^2\Pr(|\alpha|<u)+B^2p
+ \le\tfrac34\rho^2+B^2p .\qedhere
+\]
+\end{proof}
+
+\role{Application.}Assume $R<1$ and take the reciprocal roots from
+Section~\hyperlink{page.5}{5} on the selected subsequence. Set $\rho=1/R$ and fix a common
+bound $M$ for the reciprocal moduli. By \eqref{radial}, $|\alpha|$
+concentrates at $\rho$. Thus the fraction with $|\alpha|<u$ tends to
+zero, and boundedness gives $\langle\big||\alpha|^2-\rho^2\big|\rangle\to0$.
+For this proof only two Newton sums are needed. With
+$p_j=p_{n,j}$, expansion of $Q_n'/Q_n$ at zero gives
+\[
+ \sum_j\alpha_j=-\frac{p_1}{p_0},\qquad
+ \sum_j\alpha_j^2=\left(\frac{p_1}{p_0}\right)^2-\frac{2p_2}{p_0}.
+\]
+Both are bounded since $p_j\to c_j$ for each fixed $j$ and $c_0\ne0$.
+Consequently
+\[
+ \langle\Rea\alpha\rangle\to0,\qquad
+ \langle(\Rea\alpha)^2\rangle
+ =\tfrac12\langle|\alpha|^2+\Rea(\alpha^2)\rangle\to\tfrac12\rho^2 .
+\]
+Put $T=(2a-1)\rho^2-(2a+1)$. Replacing $|\alpha|^2$ by $\rho^2$
+in $\mathcal Q^2$ costs $o(1)$ in the mean, since the other factors in
+the difference of squares are bounded. Hence
+\[
+ \langle\mathcal Q^2\rangle
+ =\langle(T+2\Rea\alpha)^2\rangle+o(1)\longrightarrow T^2+2\rho^2.
+\]
+Both hypotheses of Lemma~\ref{finite} now hold eventually. Every index it
+counts gives $|w|\le1/u$ and $|g(w)|\ge\rho/(2M^2)$ by \eqref{q}.
+One fixed $k$ therefore suffices in \eqref{test}. Choose
+\[
+ 1/k\le\min\bigl(1-1/u,\rho/(2M^2)\bigr).
+\]
+For example, the zeta data of Section~\hyperlink{page.11}{11} allow $M=2$ eventually, since
+$f$ has no zeros on $|z|\le1/2$. Taking $\rho=9/7$ and $u=6/5$ gives
+$B=81$ and a fraction at least $1/5292$ in $E_7$. The pole yields a
+much stronger count there.
+
+\parthead{9}{Finite tests and coefficient errors}
+
+For any polynomial $Q$ of degree at most $n$ put
+\[
+ W_n(r)=\sum_{j=0}^n r^j,\qquad
+ \Delta_{n,k}(Q)=\min_{z\in E_k}\frac{|Q(z)|}{W_n(|z|)} .
+\]
+The sets $E_k$ contain zero. The minimum measures the distance in the
+maximum norm on complex coefficients to a polynomial of degree at most
+$n$ with a root in $E_k$.
+
+\begin{proof}
+A coefficient change of size at most $\delta$ changes $Q(z)$ by at most
+$\delta W_n(|z|)$. Conversely, at a minimizing point $z=r\ee^{\ii t}$
+add to coefficient $j$ the number
+\[
+ -\frac{Q(z)}{W_n(r)}\,\ee^{-\ii jt}\qquad(0\le j\le n).
+\]
+This change has norm $\Delta_{n,k}(Q)$ and makes the value at $z$ zero.
+At $r=0$ take $t=0$.
+\end{proof}
+
+\role{Uniformity over all choices.}If $L$ has the continuation and zero
+property of Theorem~\ref{main}, then for every fixed $k$,
+\begin{equation}\label{margin}
+ \Delta_{n,k}(P_n)\longrightarrow
+ \min_{z\in E_k}(1-|z|)|f(z)|>0 .
+\end{equation}
+Indeed, both $P_n\to f$ and $1/W_n(|z|)\to1-|z|$ are uniform there.
+Consequently any prescribed tolerances $\delta_n\to0$, $\delta_n\ge0$,
+are admissible simultaneously for all choices within those tolerances
+once $n$ is large enough.
+
+If continuation fails, the same $k$, sector and subsequence of Section~\hyperlink{page.7}{7}
+work for every such choice. Even the lower bound $cn$ holds uniformly
+for large selected indices if $c$ is less than the angular fraction.
+Otherwise choosing a violating row at infinitely many selected indices
+and $P_n$ elsewhere would contradict Theorem~\ref{js}. The local
+multiplicity statement is uniform by the same reasoning.
+
+\role{A real algebraic test.}Suppose the finite list of places at each
+stage is available and the local inputs can be approximated with certified
+accuracy. The finite operations in \eqref{rec}--\eqref{tri} permit
+a polynomial $Q_n$ with dyadic real and imaginary coefficients within
+$1/n$ of the final coefficients of $P_n$. Individual $b_v$ and $\log q_v$
+may need much greater precision. For rational $\delta\ge0$ the condition
+$\Delta_{n,k}(Q_n)\le\delta$ is equivalent to existence of real $x,y,r$
+with $z=x+\ii y$ satisfying
+\[
+ 0\le r\le1-1/k,\quad r^2=x^2+y^2,\quad
+ g(z)^2\ge k^{-2},\quad |Q_n(z)|^2\le\delta^2 W_n(r)^2 .
+\]
+This polynomial system is decidable by real quantifier elimination
+\cite{T}. Taking $\delta=0$ tests a single row. Requiring
+$\Delta_{n,k}(Q_n)>1/n$ eventually for each $k$ also gives an equivalent
+criterion. Indeed, the distance changes by at most $1/n$ under this
+rounding, so \eqref{margin} suffices. Conversely the strict inequality
+excludes roots of the exact $P_n$ in $E_k$. The threshold $N$ in
+Section~\hyperlink{page.3}{3} is still existential.
+
+\role{A finite comparison.}For $d=1$, $n=9$ and $Y_n=512$,
+\code{check.py} certifies one simple real zero of the zeta section in
+$(97/100,49/50)$, at $0.978612342038368272584867$ to 24 decimal places.
+The $\chi_4$ section has no zero on $|z|\le49/50$. Even with complex
+coefficient errors at most $2^{-11}$ the zeta section has a zero in
+$E_{50}$ and the $\chi_4$ section has none there. Sections~\hyperlink{page.11}{11} and~\hyperlink{page.12}{12}
+specify the data.
+
+\parthead{10}{The precise rank-one assertion H2}
+
+We use the declaration \code{H2} of the Open Math Agents reduction
+\cite{OMA}. Let $K$ range over number fields (in the source, $K$ has
+type \code{Type} in universe zero). The data are a continuous
+multiplicative function
+$\chi:\mathrm{GL}_1(\mathbb A_K)\to\C$ with $|\chi|=1$, trivial on
+$\mathrm{GL}_1(K)$, a finite set $S$ of finite places and complex
+numbers $b_v$ at all finite places. Smoothness means that some
+neighbourhood of the identity has $\chi(gh)=\chi(g)$ for every $g$ and
+each $h$ in that neighbourhood with trivial archimedean component.
+
+For every $v\notin S$ require $\chi=1$ on the local units inserted at
+$v$, $|b_v|=1$ and
+\begin{equation}\label{local}
+ \sum_{r\in T}\chi(r)=b_v\quad
+ \text{for every set $T$ of Hecke representatives at $(v,1)$}.
+\end{equation}
+There is one further hypothesis, which uses the very same $S$,
+\begin{equation}\label{regular}
+ \nexists\,t\in\R\quad \forall v\notin S,\qquad b_v=q_v^{\ii t}.
+\end{equation}
+It excludes one common twist, since $b_v=q_v^{\ii t}$ would give
+the factors $(1-q_v^{-(s-\ii t)})^{-1}$. In particular the sign of
+the shift is fixed. Values on $S$ enter none of these tests.
+
+\role{Normalization.}In rank one the double coset is the set of id\`eles
+equal to one away from $v$ and of additive order one at $v$. Indeed
+the determinant is the sole entry, with multiplicative valuation
+$\exp(-1)$ in the source convention, and its inverse has valuation
+$\exp(1)$. A local uniformizer supplies such an element. The quotient of
+any two is a local unit. Thus every representative set is a singleton,
+and \eqref{local} says $b_v=\chi(\iota_v\varpi_v)$, where $\iota_v$
+inserts the uniformizer at $v$. Division by a power of $\varpi_v$ gives
+$\chi(\iota_v x)=b_v^{\ord_v x}$ even for negative orders.
+
+\begin{theorem}\label{h2}
+For any fixed integer $d\ge1$, H2 is equivalent to the following
+assertion about the data just specified.
+\[
+ \forall (K,\chi,S,b)\quad\forall k\ge2\quad\exists N\quad
+ \forall n\ge N\quad\forall z\in E_k,\qquad P_n(z)\ne0.
+\]
+Here $k,N,n$ are positive integers and $P_n$ uses exactly the places
+outside $S$ with $q_v\le Y_n$.
+\end{theorem}
+\begin{proof}
+The conclusion in \cite{OMA} asks for $H:\C\to\C$, holomorphic on
+$\Rea s>0$, with zeros there only on $\Rea s=1/2$, and the unordered
+product of the inverse factors equal to $H(s)$ for $\Rea s>1$.
+Section~\hyperlink{page.4}{4} proves this product converges to $L(s)$ in exactly the
+\code{HasProd} sense. Values on $\Rea s\le0$ can be assigned arbitrarily.
+For $q_v>0$ the complex powers in the source use the same real
+logarithm as Section~\hyperlink{page.4}{4}. Theorem~\ref{main} therefore applies in both directions
+for the given tuple. Universal quantification gives the result.
+\end{proof}
+
+\role{Scope.}The earlier report \cite{R} treats boundary limits and conditional
+passage from the strip to H2. We use neither a boundary theorem nor any
+hypothesis about higher rank. We have no proof of eventual exclusion for
+all regular characters.
+
+\parthead{11}{A pole as a negative control}
+
+Take $K=\Q$, $S=\varnothing$, $b_p=1$ and $d=1$. The excluded twist
+$t=0$ makes this a control outside the hypotheses of H2.
+Unique factorization gives $L=\zeta$ for $\Rea s>1$. Summing
+$s\int_m^\infty x^{-s-1}\,dx=m^{-s}$ over $m\ge1$ there gives
+\[
+ \zeta(s)=s\int_1^\infty\lfloor x\rfloor x^{-s-1}\,dx
+ =\frac{s}{s-1}-s\int_1^\infty\{x\}x^{-s-1}\,dx .
+\]
+The last integral converges locally uniformly on $\Rea s>0$.
+This proves continuation there with a single simple pole of residue one.
+
+\begin{prop}\label{pole}
+Put $R=7/9$. For any allowed perturbations $Q_n$ of the zeta sections
+$P_n$, the polynomial $Q_n$ has $n$ simple roots for all sufficiently
+large $n$. These can be labelled by $\omega^{n+1}=1$, $\omega\ne1$, so that
+\[
+ w_{\omega,n}=-R\omega+O(1/n)
+\]
+uniformly in $\omega$. Thus the full sequence has the arclength limit
+\eqref{weak}, and all roots eventually lie in $E_5$.
+\end{prop}
+\begin{proof}
+Since $s(z)-1=9(z+R)/(1-z)$, the radius is $R$ and
+\[
+ f(z)=\zeta(s(z))=\frac{C}{1+z/R}+h(z),\qquad
+ C=\frac{1+R}{9R}=\frac{16}{63},
+\]
+where $h$ is holomorphic on $\D$. Put $A=(1+z/R)f/C$, so $A(-R)=1$.
+It has no zeros on $|z|\le R$ because all other points there map to
+$\Rea s>1$. For $N=n+1$ put
+\[
+ A_n(z)=(1+z/R)Q_n(z)/C+(-z/R)^N .
+\]
+For the pole term the finite geometric sum gives $1-(-z/R)^N$
+after multiplication by $(1+z/R)/C$. Thus \eqref{array} yields
+\[
+ A_n=1+(1+z/R)(\sect_n h+U_n)/C\longrightarrow A
+\]
+locally uniformly on $\D$, with $A_n(-R)=1$.
+
+Choose $R<r<r'<1$ with $A$ zero-free on $|z|\le r'$. For large $n$
+take $\ell_n=\log A_n$ there, normalized by $\ell_n(-R)=0$.
+Indeed $\ell_n=\log A+\log(A_n/A)$, with the second branch near one.
+Both $\ell_n$ and $\ell_n'$ are uniformly bounded on $|z|\le r$ by
+convergence and Cauchy's estimate. Each $\omega^N=1$ gives a map
+\[
+ z\longmapsto -R\omega\exp(\ell_n(z)/N).
+\]
+Its modulus is at most $R\ee^{O(1/N)}<r$ and its derivative is $O(1/N)$.
+It has a unique fixed point by contraction. The $N$ points are distinct
+and solve $(1+z/R)Q_n=0$. The point for $\omega=1$ is $-R$. Degree
+counting gives simplicity of the other $n$. For $v=-R\omega$ the
+fixed point first satisfies $w=v+O(1/N)$. Substitution back gives
+\[
+ w=v\left(1+\frac{\log A(v)}{N}+o(1/N)\right)
+\]
+uniformly, since $\ell_n(w)=\log A(v)+o(1)$ with $\log A(-R)=0$.
+Uniform closeness gives
+\eqref{weak} by Riemann sums. Finally $R<4/5$ and $g(z)\ge63/25$
+on $|z|\le4/5$, so $E_5$ is that entire closed disk.
+\end{proof}
+
+\parthead{12}{Two finite products at degree sixteen}
+
+For comparison take $K=\Q$, $S=\{2\}$ and $b_p=\chi_4(p)$ for odd primes,
+where $\chi_4$ is $1$ on $1\bmod4$ and $-1$ on $3\bmod4$. These are
+regular H2 data. For an id\`ele $x$ with $x_2=2^m u$, the character is
+\[
+ \operatorname{sgn}(x_\infty)\,\chi_4(u)^{-1}
+       \prod_{p\ \mathrm{odd}}\chi_4(p)^{\ord_p x_p}.
+\]
+Here $u$ is read modulo four. Only finitely many orders are nonzero.
+The expression is multiplicative and continuous, with the finite part
+constant on cosets of the product of the local unit groups restricted at
+two to $1+4\Z_2$. On a diagonal rational, the odd part and sign give
+exactly $\chi_4(u)$. Local
+uniformizers give the claimed $b_p$. A common twist would have
+$3^{\ii t}=-1$ and $5^{\ii t}=1$, forcing $\log 3/\log 5$ rational
+in contradiction with unique factorization.
+
+\def\zetapoints{0.86361609/0.16673608,0.73704912/0.47461378,
+0.49710406/0.71213152,0.21157299/0.85900892,
+-0.14030986/0.84867350,-0.42378551/0.71185253,
+-0.62472188/0.50336753,-0.74071564/0.25798630}
+\def\betapoints{1.12567612/0.20488524,0.96975956/0.57923362,
+0.67916720/0.84666451,0.27309596/0.95026487,
+-0.25310979/0.87941314,-0.68769367/0.96697829,
+-0.99278424/0.55732418,-1.06158824/0.16225198}
+\newcommand{\rootplot}[2]{%
+\begin{tikzpicture}[x=2.68cm,y=2.68cm]
+ \path[use as bounding box] (-1.24,-1.24) rectangle (1.24,1.24);
+ \fill[wash] (0,0) circle[radius=.8];
+ \draw[pale,thin] (-1.20,0)--(1.20,0) (0,-1.20)--(0,1.20);
+ \draw[aside,line width=.6pt] (0,0) circle[radius=1];
+ \draw[sea,line width=.95pt] (0.05882353,0) circle[radius=.94117647];
+ \draw[blue,densely dashed,line width=.55pt] (0,0) circle[radius=.8];
+ \foreach \x/\y in #1 {
+    \fill[rust,draw=white,line width=.6pt] (\x,\y) circle[radius=2.35pt];
+    \fill[rust,draw=white,line width=.6pt] (\x,-\y) circle[radius=2.35pt];
+ }
+ \node[text=blue,font=\small] at (0,0) {#2};
+\end{tikzpicture}}
+\begin{center}
+\rootplot{\zetapoints}{$b_p=1$}\hspace{12pt}%
+\rootplot{\betapoints}{$b_p=\chi_4(p)$}
+\end{center}
+\Note{\scap{Figure 2}\enspace Roots of $P_{16}$ for $a=8$ and $Y_{16}=65536$.
+The grey and green circles are the unit and critical circles. The shaded
+disk with dashed edge is $E_5$. Of the 16 roots in each panel, 16 and 4
+lie in $\D$, respectively, and 2 and 0 in $E_5$. Each panel represents a single stage.}
+
+\role{Certification.}The plots use all $6542$ primes up to the cutoff
+on the left and omit $p=2$ on the right. To enclose $\log p$ write
+$p=2^h v$, $1\le v<2$. For both $v$ and $2$ use
+$\log v=2\sum_{j\ge0} t^{2j+1}/(2j+1)$ with $t=(v-1)/(v+1)$.
+The tail after 50 terms is at most $(9/4)3^{-101}$.
+Outward interval arithmetic in \eqref{rec}--\eqref{tri} gives coefficient
+intervals $[l_j,l_j+d_j]$. Set $B(z)=\sum l_jz^j$, $U=5/4$ and
+$\epsilon=10^{-7}$. Each plotted centre $c$ satisfies $|c|+\epsilon<U$
+and
+\[
+ |B(c)|+\sum d_jU^j+\epsilon^2\sum_{j\ge2}\binom j2|l_j|U^{j-2}
+ <\tfrac1{10}\epsilon |B'(c)|.
+\]
+The terms bound the residual, coefficient error and Taylor remainder.
+Rouch\'e's theorem against $B'(c)(z-c)$ gives one root per disk.
+The disks are disjoint and avoid both counting boundaries. Run
+{\small\texttt{python build.py -{}-verify-figures}} for the exact rational check.
+
+\par\linespread{1.18}\selectfont
+\parthead{13}{Gaussian sections of Dirichlet series}
+
+Let $A(s)=\sum_{n\ge1}a_n n^{-s}$ converge absolutely on $\Rea s>1$,
+with $A\not\equiv0$ there. We now work in the $s$-plane and keep
+$\Omega$, $\tau$ and $\Lambda$ as in Section~\hyperlink{page.1}{1}.
+
+For integers $N\ge2$ set $t=\log N$. Choose any nonnegative integers
+$d_N$ with $d_N/t\to\infty$ and $d_N=o(t^2)$, for instance
+$d_N=\lceil t^{3/2}\rceil$. Define
+\begin{equation}\label{gauss:weights}
+ w_N(n)=\frac{1}{\sqrt\pi}\int_{(\log n-t)/\sqrt t}^{\infty}
+       \ee^{-u^2}\,du,\qquad
+ B_N(s)=\sum_{n\le N^4}a_n w_N(n)n^{-s}.
+\end{equation}
+Truncate at $s=0$ and allow complex errors in the final coefficients,
+\begin{equation}\label{gauss:row}
+ G_N(s)=\sect_{d_N}B_N(s)+\sum_{j=0}^{d_N}\epsilon_{N,j}s^j,
+ \qquad |\epsilon_{N,j}|\le\ee^{-t^2}.
+\end{equation}
+Before rounding we have
+\[
+ [s^j]B_N=\frac1{j!}\sum_{n\le N^4}a_n w_N(n)(-\log n)^j.
+\]
+For $L$ in Section~\hyperlink{page.2}{2}, expand the geometric series and group ideals of
+equal norm. The product at the same real part with $b_v=1$ outside $S$
+converges by Section~\hyperlink{page.4}{4} and bounds the absolute sum. Hence the grouping
+is valid, $a_1=1$, and only $q_v\le N^4$ enter the row.
+
+Let $Z_N(E)$ count the roots of $G_N$ in $E$ with multiplicity.
+Set $Z_N(E)=+\infty$ for an identically zero polynomial, a possibility
+for only finitely many indices by Lemma~\ref{gauss:rate}.
+
+\begin{theorem}\label{gauss:criterion}
+Fix any sequence of rows \eqref{gauss:row}. Throughout the tests use
+either all integers $N\ge2$ or just $N=2^m$, $m\ge1$.
+
+The sum $A$ extends holomorphically to $\Omega$ with all its zeros
+there on $\Lambda$ if and only if
+\begin{equation}\label{gauss:exclusion}
+ Z_N(E)=0\ \text{eventually for each compact }E\subset\Omega\setminus\Lambda .
+\end{equation}
+Holomorphic continuation to $\Omega$ alone is equivalent to
+\begin{equation}\label{gauss:sparse}
+ Z_N(E)=o(\log N)\quad\text{for each compact }E\subset\Omega\setminus\Lambda .
+\end{equation}
+Continuation is also equivalent to local finiteness in $\Omega$ of the set
+$\mathcal Z$ of limits in $\Omega$ of zeros along subsequences
+$N_j\to\infty$. Whenever $A$ extends, $\mathcal Z$ is its zero set in $\Omega$.
+\end{theorem}
+
+\role{What is tested.}By compactness, \eqref{gauss:exclusion} means
+$\mathcal Z\subseteq\Lambda$. Both \eqref{gauss:exclusion} and
+\eqref{gauss:sparse} inspect only compact sets disjoint from $\Lambda$.
+No zero-free disk meeting the line has to be supplied. As in the
+proof of Theorem~\ref{h2}, H2 is equivalent to \eqref{gauss:exclusion}
+for every admissible Hecke tuple in Section~\hyperlink{page.10}{10}. Establishing this
+exclusion for those data remains open.
+
+\role{General frequencies.}The analytic statements hold as well for
+$\sum_n a_n\ee^{-\lambda_n s}$ with $0\le\lambda_1<\lambda_2<\cdots$
+tending to infinity, under the same hypotheses on the sum. Replace
+$\log n$ by $\lambda_n$ throughout and use the cutoff $\lambda_n\le4t$.
+The estimates use the same cutoff in frequency and
+$\sum_n |a_n|\ee^{-2\lambda_n}<\infty$.
+
+\parthead{14}{Summation on a half-plane}
+
+\begin{lemma}\label{gauss:rate}
+Let $0\le\beta\le1$. If $A$ is holomorphic on $\Rea s>\beta$, then
+for each compact $E$ in this half-plane there exists $c_E>0$ such that
+\begin{equation}\label{gauss:power}
+ \sup_{s\in E}|G_N(s)-A(s)|=O_E(N^{-c_E}).
+\end{equation}
+Unconditionally, $\sup_E|G_N|=O_E(N^8)$ for every compact
+$E\subset\Omega$.
+\end{lemma}
+
+\begin{proof}
+Put $M=\sum_n|a_n|n^{-2}$. The sum of $|a_n|$ up to $N^4$ is at
+most $MN^8$, which bounds $|B_N|$ on $\Rea s\ge0$. For $|s|\le R$,
+$R\ge1$, the exponential series gives, with $d=d_N$,
+\[
+ |G_N(s)-B_N(s)|
+ \le MN^8\ee^{4Rt}\frac{(4Rt)^{d+1}}{(d+1)!}
+       +(d+1)R^d\ee^{-t^2}.
+\]
+By $k!\ge(k/\ee)^k$, the logarithm of the first term, divided by $t$,
+is at most
+\[
+ 8+4R+t^{-1}\log M
+   -\frac{d+1}{t}\log\frac{d+1}{4\ee Rt}\ \longrightarrow\ -\infty
+\]
+since $d/t\to\infty$. The second term is $\exp(-t^2+o(t^2))$ since
+$d=o(t^2)$. This proves the unconditional bound and allows either
+error to be absorbed into $O_{R,b}(N^{-b})$ for any fixed $b>0$.
+
+Extend $B_N$ to the sum $F_N$ over all $n$.
+For $x=(\log n)/t\ge4$, shifting the Gaussian integral to start at zero
+gives $w_N(n)\le\exp(-t(x-1)^2)\le N^{-1}n^{-2}$ since
+$(x-1)^2-2x\ge1$. Thus $|F_N-B_N|\le M/N$ on $\Rea s\ge0$.
+With $\phi(w)=w+w^2/4$, we have there
+\begin{equation}\label{gauss:perron}
+ F_N(s)=\frac{1}{2\pi\ii}\int_{\Rea w=2}
+ A(s+w)\ee^{t\phi(w)}\,\frac{dw}{w}.
+\end{equation}
+Indeed, write $I_t(y)$ for the integral of
+$\exp(yw+tw^2/4)\,dw/(2\pi\ii w)$ on the same upward line, $y$ real.
+Then $I_t(y)=O_t(\ee^{2y})$ as $y\to-\infty$. By Gaussian decay
+we may differentiate under the integral. With $w=2+\ii v$ the
+Gaussian Fourier integral gives
+\[
+ I_t'(y)=\frac{\ee^{2y+t}}{2\pi}
+ \int_{\R}\exp\!\big(-tv^2/4+\ii v(y+t)\big)\,dv
+ =\frac{\ee^{-y^2/t}}{\sqrt{\pi t}} .
+\]
+Integrating from $-\infty$ gives $I_t(t-\log n)=w_N(n)$.
+The bound $M$ on the absolute series justifies summation in
+\eqref{gauss:perron}.
+
+Choose $0<\delta<1$ with $\Rea s>\beta+\delta$ on $E$.
+Move only the segment $|\operatorname{Im}w|\le4$ to $\Rea w=-\delta$.
+The pole of the kernel at zero contributes $A(s)$. On the fixed rectangle
+$A(s+w)$ is uniformly bounded for $s\in E$. The real part of $\phi(w)$
+is at most $-\delta+\delta^2/4$ on the left and $-1$ on both horizontal
+sides. On the original tails use $|A(s+w)|\le M$ and
+$\int_4^\infty\exp(t(3-v^2/4))\,dv\le\ee^{-t}/(2t)$.
+This proves \eqref{gauss:power} without a growth assumption at large heights.
+\end{proof}
+
+\role{The kernel.}Platt \cite[(3.3)]{GaussPlatt} attributes the Mellin
+pair in \eqref{gauss:perron} to Galway. Take $x=N$ and $\lambda^2=t/2$.
+For a different approximation by Riesz means under polynomial growth
+conditions see \cite[Corollary~3.8]{GaussRiesz}.
+
+\parthead{15}{Zeros and normalized logarithms}
+
+Choose a disk $D_0$ with closure in $\Rea s>1$ and
+$\min_{\overline D_0}|A|>0$. By Lemma~\ref{gauss:rate} the polynomials
+are eventually nonzero on $\overline D_0$. For these indices put
+\[
+ u_N=t^{-1}\log|G_N|,\qquad v_N=\max(u_N,0),\qquad \log0=-\infty .
+\]
+Then $u_N\to0$ uniformly on $\overline D_0$, and $v_N$ is locally
+uniformly bounded on $\Omega$. Both functions are subharmonic.
+
+\role{A uniform bound.}On each compact $E\subset\Omega$ we have
+$Z_N(E)=O_E(t)$. Choose a large real $b>1$ with $A(b)\ne0$
+and $E\subset B(b,r)$ for some $r<b$. Indeed $A$ has isolated zeros and $|s-b|^2-b^2=|s|^2-2b\Rea s<0$
+uniformly on $E$ for large $b$.
+For $r<R<b$ Jensen's formula (by a limit at boundary zeros) and
+Lemma~\ref{gauss:rate} give
+\begin{equation}\label{gauss:jensen}
+ Z_N(E)\log(R/r)\le
+ \log\max_{|s-b|=R}|G_N(s)|-\log|G_N(b)|=O_E(t).
+\end{equation}
+
+\role{Removing local zeros.}Let $V$ be a connected open set with
+$\overline V$ compact in $\Omega$. Fix $H>\operatorname{diam}V$ and
+form the product with multiplicities
+\begin{equation}\label{gauss:split}
+ p_N(s)=\prod_{\substack{G_N(\zeta)=0\\\zeta\in\overline V}}
+             \frac{s-\zeta}{H},\qquad
+ q_N=t^{-1}\log|p_N|,\qquad h_N=t^{-1}\log|G_N/p_N|.
+\end{equation}
+After cancellation $h_N$ is harmonic on $V$. There $u_N=h_N+q_N$,
+$q_N\le0$, and with $dS$ denoting plane area,
+\[
+ \int_V |q_N|\,dS\le\frac{Z_N(\overline V)}{t}
+ \int_{|z|<H}\log\frac{H}{|z|}\,dS(z)=O_V(1).
+\]
+Here and below $H$ is fixed once $V$ is chosen.
+
+\begin{lemma}\label{gauss:factor}
+Suppose $u_N\to0$ in $L^1$ on a disk with closure in $V$. Then
+$h_N$ is locally uniformly bounded on $V$. If in addition
+$Z_N(\overline V)=o(t)$, then $h_N\to0$ locally uniformly on $V$.
+\end{lemma}
+
+\begin{proof}
+Averaging $h_N\le v_N+|q_N|$ over disks of fixed small radius gives
+uniform local upper bounds. At the centre of the given disk, $h_N$ equals its mean over the disk.
+This mean is at least the mean of $u_N$, hence is bounded below.
+On any connected subdomain compactly contained in $V$ and containing
+that centre, take a common upper bound $C$. Harnack's inequality for
+$C+1-h_N$ gives two-sided bounds for $h_N$ on every compact subset
+of the subdomain. Such subdomains exhaust $V$.
+
+In the second case $\|q_N\|_{L^1(V)}=o(1)$, so $h_N\to0$ in $L^1$
+on the given disk. By the interior estimates for harmonic functions
+and compact exhaustion, every subsequence has a further subsequence
+converging locally uniformly on $V$. Its harmonic limit vanishes on
+the disk, hence throughout $V$ by real analyticity. This proves
+convergence of the whole sequence.
+\end{proof}
+
+\role{Relation to Jentzsch's theorem.}Bornemann
+\cite[Theorem~3]{GaussBornemann} proves that zeros of the partial sums
+of a general Dirichlet series with finite abscissae of convergence
+and absolute convergence accumulate everywhere on its line of
+convergence. His Theorem~1 uses fractional powers on a zero-free disk.
+Here factoring out the roots allows the harmonic argument even for
+growing counts.
+
+\parthead{16}{Continuation from small counts}
+
+\begin{lemma}\label{gauss:growth}
+Let $U\subseteq\Omega$ be open and connected, with
+$\overline D_0\subset U$. Suppose $Z_N(E)=o(t)$ for each compact
+$E\subset U$ along $N=2^m$. Then along these indices
+\[
+ u_N\longrightarrow0\text{ in }L^1_{\rm loc}(U),\qquad
+ v_N\longrightarrow0\text{ locally uniformly on }U.
+\]
+The polynomials converge locally uniformly on $U$ to a holomorphic
+function agreeing with $A$ wherever $\Rea s>1$ in $U$.
+If $\Omega\setminus U$ has area zero, this convergence extends to
+all of $\Omega$.
+\end{lemma}
+
+\begin{proof}
+Any prescribed compact subset of $U$, together with $\overline D_0$,
+lies in a connected open $V$ with $\overline V$ compact in $U$, by
+covering with finitely many disks and joining them by chains of disks.
+In \eqref{gauss:split}, $\|q_N\|_{L^1(V)}=o(1)$ and
+$h_N\to0$ locally uniformly by Lemma~\ref{gauss:factor}. The first
+two conclusions follow from $u_N=h_N+q_N$ and $0\le v_N\le\max(h_N,0)$.
+
+If $\Omega\setminus U$ has area zero, dominated convergence gives
+$\int_E v_N\,dS\to0$ for every compact $E\subset\Omega$. The submean
+inequality for $v_N$ on disks of fixed small radius then gives uniform convergence to zero on any compact set
+strictly inside $E$. Every compact subset of $\Omega$ lies inside such an $E$.
+In this case put $W=\Omega$, and otherwise put $W=U$.
+
+Consider the increments $J_N=G_{2N}-G_N$. Since $\log(2N)/t\to1$,
+the estimates on $v_N$ and \eqref{gauss:power} give, for some $c>0$,
+\[
+ \sup_E|J_N|\le\exp(o_E(t))\quad(E\subset W\text{ compact}),
+ \qquad
+ \sup_{D_0}|J_N|=O(\ee^{-ct}).
+\]
+The points in $W$ admitting such exponential decay at some positive
+rate on a neighbourhood form a nonempty open set. To see it is
+relatively closed, let $z$ be a limit point in $W$. Choose
+$\overline B(z,4r)\subset W$ and a point $y$ of the set within $r$
+of $z$. Apply Hadamard's three-circles theorem about $y$ at radii
+$r_0,2r,3r$, with $0<r_0<r$ small enough for decay at rate $c_y>0$
+on the inner disk. With $\theta=\log(3/2)/\log(3r/r_0)>0$ and
+$M_N(a)=\max_{|s-y|\le a}|J_N(s)|$, we have
+\[
+ M_N(2r)\le M_N(r_0)^\theta M_N(3r)^{1-\theta}
+       \le\exp(-\theta c_y t+o(t)).
+\]
+The middle disk contains a neighbourhood of $z$.
+
+By connectedness and a finite covering the increments thus decay
+exponentially in $m$ on each compact in $W$. Telescoping gives the
+holomorphic limit, equal to $A$ on $W\cap\{\Rea s>1\}$ by
+\eqref{gauss:power}.
+\end{proof}
+
+\role{A first consequence.}Suppose $\mathcal Z$ is locally finite in
+$\Omega$. Its complement $U$ in $\Omega$ is open, connected and of full
+area. A segment between two points of $U$ meets only finitely many
+removed points, which can be avoided by small detours.
+By \eqref{gauss:power} we have $\overline D_0\subset U$. Any compact
+in $U$ is eventually zero-free by subsequence extraction. Hence
+Lemma~\ref{gauss:growth} gives continuation to $\Omega$.
+
+\role{The remaining obstacle.}Assume \eqref{gauss:sparse}. The lemma
+applies to $U=\{\Rea s>\tau\}$, giving a continuation there. To reach
+all of $\Omega$ it now suffices to find one disk across $\Lambda$
+on which the counts are $o(t)$. We obtain it from the curvature of
+$\phi$ and a local inversion of the Gaussian sums.
+
+\parthead{17}{Reflection across the line}
+
+Use $N=2^m$ through Section~\hyperlink{page.19}{19}. Suppose $A$ is holomorphic on
+$\Rea s>\tau$. Fix any point $s_0\in\Lambda$ and $0<R\le1/4$. Put
+$V=B(s_0,R)$, where $B$ denotes an open disk.
+The following two lemmas use only the local counting hypothesis
+\begin{equation}\label{gauss:local}
+ Z_N(E)=o(t) \qquad
+ \big(E\subset\overline V\cap\{\Rea s<\tau\}\ \text{compact}\big).
+\end{equation}
+On every compact $E$ in $\Rea s>\tau$ the counts are $O_E(1)$ by
+\eqref{gauss:power} with $\beta=\tau$. Indeed, cover $E$ by finitely
+many disks with closures in that half-plane and boundaries avoiding
+the zeros of $A$, and apply Rouch\'e's theorem. Consequently Lemma~\ref{gauss:growth}
+on this half-plane gives
+\begin{equation}\label{gauss:right}
+ u_N\longrightarrow0\quad\text{in } L^1_{\rm loc}(\{\Rea s>\tau\}).
+\end{equation}
+
+Use the factorization \eqref{gauss:split} on this $V$. By
+\eqref{gauss:right} on any closed disk in its right half,
+Lemma~\ref{gauss:factor} gives local uniform bounds for $h_N$ on $V$.
+For reflection in $\Lambda$ and for the area mean on a disk $D$ write
+\[
+ T(s)=2\tau-\overline s,\qquad
+ \langle f\rangle_D=\frac{1}{\operatorname{area}(D)}
+       \int_D f(s)\,dS(s).
+\]
+
+\begin{lemma}\label{gauss:mirror}
+For every fixed disk $D$ with $\overline D\subset V$,
+\[
+ \langle q_N\rangle_D-\langle q_N\rangle_{T(D)}\longrightarrow0 .
+\]
+\end{lemma}
+
+\begin{proof}
+The function $k(\zeta)=\langle\log(|s-\zeta|/H)\rangle_D$ is
+continuous in $\zeta$. Indeed, replacing $|s-\zeta|$ by
+$\max(|s-\zeta|,\epsilon)$ changes the mean by at most
+\[
+ \frac{1}{\operatorname{area}(D)}
+ \int_{|z|<\epsilon}\log\frac{\epsilon}{|z|}\,dS(z)=O_D(\epsilon^2).
+\]
+Since $T$ preserves distance and area, the difference in the lemma equals
+\[
+ \frac1t\sum_{\substack{G_N(\zeta)=0\\\zeta\in\overline V}}
+       \big(k(\zeta)-k(T\zeta)\big).
+\]
+Write $g=k-k\circ T$. On $\overline V$ this function is continuous
+and vanishes on $\Lambda$. Given $\epsilon>0$, choose $\delta>0$
+so that $|g(\zeta)|<\epsilon$ whenever
+$|\Rea\zeta-\tau|<\delta$ in $\overline V$.
+By \eqref{gauss:jensen} the contribution of this strip is at most
+$C_V\epsilon$ in absolute value. The remaining part of $\overline V$
+is the union of two compact sets, one on either side of the line.
+Together they contain $o(t)$ roots by \eqref{gauss:local} and the
+right-hand bound. Their contribution is $o(1)$ for fixed $\delta$,
+as $g$ is bounded. Now let $\epsilon$ decrease to zero.
+\end{proof}
+
+\role{The point of averaging.}A root close to $s$ can make $u_N(s)$
+arbitrarily negative. The disk means retain an upper bound for
+$u_N(s)$ by subharmonicity and allow the singular factors to cancel
+under reflection, even if roots approach the line from both sides.
+
+\parthead{18}{A strict bound for Gaussian growth}
+
+Continue under the hypotheses of Section~\hyperlink{page.17}{17}. The contour estimate
+to the left of the line has a quadratic term. Reflection removes
+that term from the local upper bound for the polynomials.
+
+\begin{lemma}\label{gauss:gain}
+There exist $0<\alpha<R/2$ and $\Delta>0$ such that, with
+$s_*=s_0-\alpha$ and $\xi_0=\phi(\alpha)$, the infinite sums satisfy
+\begin{equation}\label{gauss:strict}
+ |F_N(s_*)|=O\big(\ee^{t(\xi_0-\Delta)}\big)
+ \qquad(N=2^m,\ t=m\log 2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $0<x<R/2$, put $s_x=s_0-x$, and take $D=B(s_x,r)$ with $0<r<x$.
+Both $\overline D$ and $T(\overline D)$ lie in $V$, the latter strictly
+to the right of the line. On the horizontal diameter, put
+\[
+ f_N(y)=h_N(s_0-y)-h_N(s_0+y)\qquad (|y|<R).
+\]
+Using the mean value property for $h_N$, Lemma~\ref{gauss:mirror}
+and \eqref{gauss:right}, we get
+\begin{equation}\label{gauss:average}
+ u_N(s_x)\le \langle u_N\rangle_D
+ = f_N(x)+\langle u_N\rangle_{T(D)}+o(1)= f_N(x)+o(1).
+\end{equation}
+
+For $s\in\overline D$ shift the part $|\operatorname{Im}w|\le4$
+of \eqref{gauss:perron} to $\Rea w=b=x+r+\epsilon$ with
+$0<\epsilon<1/4$. We cross no pole, since $b>0$ and
+$\Rea(s+w)\ge\tau+\epsilon$ on the rectangle. As in
+Lemma~\ref{gauss:rate} the horizontal segments and tails cost
+$O(\ee^{-t})$. The new vertical segment contributes
+$O_{x,r,\epsilon}(\exp(t\phi(b)))$ because
+$\Rea\phi(b+\ii v)=\phi(b)-v^2/4$. Since $G_N-F_N=O_D(\ee^{-t})$
+and $\phi(b)>0$, \eqref{gauss:average} yields
+\[
+ \limsup_N f_N(x)
+   =\limsup_N\langle u_N\rangle_D
+   \le\limsup_N \sup_{\overline D} u_N
+   \le\phi(x+r+\epsilon).
+\]
+Here the limit in $N$ is taken with $x,r,\epsilon$ fixed.
+The left side is independent of $r,\epsilon$. Letting these decrease
+to zero gives $\limsup_N f_N(x)\le x+x^2/4$.
+
+The functions $f_N$ are odd in $x$ and have uniformly bounded third
+derivatives for $|x|\le R/2$ by the harmonic interior estimates on
+$V$. Since $f_N(0)=f_N''(0)=0$, Taylor's formula gives
+\[
+ |f_N(x)-xf_N'(0)|\le C|x|^3
+ \qquad(|x|\le R/2)
+\]
+with a constant independent of $N$. Dividing by $x>0$ and taking
+upper limits first in $N$ and then as $x\downarrow0$, we find
+\[
+ \limsup_N f'_N(0)\le 1+x/4+Cx^2,
+ \qquad\text{hence}\qquad \limsup_N f'_N(0)\le1 .
+\]
+Choose $0<\alpha<R/2$ so small that $C\alpha<1/4$.
+The bound $f_N(\alpha)\le \alpha f_N'(0)+C\alpha^3$ and
+\eqref{gauss:average} give
+\[
+ \limsup_N u_N(s_*)\le\limsup_N f_N(\alpha)
+       \le\alpha+C\alpha^3<\alpha+\alpha^2/4=\xi_0 .
+\]
+Fix $0<\Delta<\alpha^2/4-C\alpha^3$. The last strict bound yields
+$|G_N(s_*)|\le\ee^{t(\xi_0-\Delta)}$ for all large dyadic $N$.
+As $\xi_0-\Delta>0$, adding the $O(\ee^{-t})$ approximation error
+gives \eqref{gauss:strict} for $F_N$.
+\end{proof}
+
+\parthead{19}{Inverting the dyadic samples}
+
+\begin{lemma}\label{gauss:inversion}
+If $A$ is holomorphic on $\Rea s>\tau$ and \eqref{gauss:strict}
+holds with $0<\alpha<1/8$, then $A$ extends holomorphically to
+a neighbourhood of $s_0$.
+\end{lemma}
+
+\begin{proof}
+Put $h=\log 2$, $t=mh$, $s_*=s_0-\alpha$ and $\xi_0=\phi(\alpha)$.
+By \eqref{gauss:strict} the series
+$\sum_{m\ge1}\ee^{-mh\xi}F_{2^m}(s_*)$ converges locally uniformly
+for $\Rea\xi>\xi_0-\Delta$. Fix $r=1/4$, $c=1/2$. Choose
+\[
+ 0<\rho<\min(\Delta,1/128),\qquad
+ \alpha<b<c,\qquad 0<\phi(b)-\xi_0<\rho/2
+\]
+in this order. Write $P=B(\xi_0,\rho)$. In \eqref{gauss:perron}
+at $s_*$ shift the part $|\operatorname{Im}w|\le4$
+to $\Rea w=b$. This is allowed since $\Rea s_*+b>\tau$. Retain the
+upward segment $\Gamma_0$ from $b-\ii r$ to $b+\ii r$. Then
+\[
+ F_{2^m}(s_*)=\frac{1}{2\pi\ii}\int_{\Gamma_0}
+       A(s_*+w)\ee^{t\phi(w)}\,\frac{dw}{w}+R_m,\qquad
+ R_m=O\big(\ee^{t(\phi(b)-1/64)}\big).
+\]
+Indeed $\Rea\phi(b+\ii v)\le\phi(b)-r^2/4$ when $|v|\ge r$.
+The horizontals and tails contribute $O(\ee^{-t})$. Our order of
+choices ensures $\phi(b)-1/64<\xi_0+\rho/2-1/64<\xi_0-\rho$.
+Hence
+\[
+ J(\xi)=\sum_{m\ge1}\ee^{-mh\xi}\big(F_{2^m}(s_*)-R_m\big)
+\]
+is holomorphic throughout $P$. On the nonempty part of $P$ where
+$\Rea\xi>\phi(b)$, the geometric ratio $\ee^{h(\phi(w)-\xi)}$ has
+modulus uniformly below one for $w\in\Gamma_0$. Summing gives
+\begin{equation}\label{gauss:sum}
+ J(\xi)=\frac{1}{2\pi\ii}\int_{\Gamma_0} K(\xi,w)\,dw,\qquad
+ K(\xi,w)=\frac{A(s_*+w)}{w\big(\exp(h(\xi-\phi(w)))-1\big)}.
+\end{equation}
+
+Replace $\Gamma_0$ by the polygonal path $\Gamma$ with the same endpoints
+via $c-\ii r,c+\ii r$. Let $I(\xi)$ be the resulting integral, including
+the factor $1/(2\pi\ii)$. Throughout the rectangle and for $\xi\in P$,
+\[
+ |h\operatorname{Im}(\xi-\phi(w))|\le h(\rho+5r/4)<2\pi .
+\]
+Hence a pole requires $\xi=\phi(w)$. On the horizontals
+$|\operatorname{Im}\phi(w)|\ge r$, and on the right
+$\Rea\phi(w)\ge35/64>\xi_0+\rho$. Thus $I$ is holomorphic on $P$.
+
+\noindent\begin{minipage}[c]{.39\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[wash] (0,-1.15) rectangle (3,1.15);
+\draw[aside,thin,dashed] (-.42,0) -- (3.4,0);
+\draw[sea,very thick] (0,-1.15) -- (0,1.15);
+\draw[sea,very thick,->] (0,-.55) -- (0,.43);
+\node[left,sea] at (0,.5) {$\Gamma_0$};
+\draw[blue,very thick] (0,-1.15) -- (3,-1.15) -- (3,1.15) -- (0,1.15);
+\draw[blue,very thick,->] (.9,-1.15) -- (1.7,-1.15);
+\draw[blue,very thick,->] (3,-.55) -- (3,.43);
+\draw[blue,very thick,->] (2,1.15) -- (1.25,1.15);
+\node[right,blue] at (3,.5) {$\Gamma$};
+\fill[rust] (.39,0) circle (1.6pt) node[above right,rust] {$w_\xi$};
+\node[above] at (0,1.15) {$b+\ii r$};
+\node[above] at (3,1.15) {$c+\ii r$};
+\node[below] at (0,-1.15) {$b-\ii r$};
+\node[below] at (3,-1.15) {$c-\ii r$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.59\linewidth}
+\scap{Figure 3\quad The residue (schematic).} The distance from
+$w_\xi$ to $\Gamma_0$ is exaggerated. For real
+$\phi(b)<\xi<\xi_0+\rho$ the only possible pole inside is at the unique real $w_\xi\in(b,c)$ with $\phi(w_\xi)=\xi$, since
+$\operatorname{Im}\phi(u+\ii v)=v(1+u/2)$.
+The path $\Gamma-\Gamma_0$ is positively oriented. The exponential
+in \eqref{gauss:sum} has derivative $-h\phi'(w_\xi)$ there, so
+\[
+ I(\xi)-J(\xi)=-\frac{A(s_*+w_\xi)}{h w_\xi\phi'(w_\xi)} .
+\]
+\end{minipage}\par
+If $|w-\alpha|<\rho/2$, then $\phi(w)\in P$, since
+$|\phi(w)-\xi_0|=|w-\alpha|\,|1+(w+\alpha)/4|<\rho$.
+Thus $h w\phi'(w)(J-I)(\phi(w))$ is holomorphic on $B(\alpha,\rho/2)$.
+The residue identity makes it equal to $A(s_*+w)$ on the real interval
+$b<w<\alpha+\rho/2$. This interval is nonempty because
+$b-\alpha<\phi(b)-\xi_0<\rho/2$. By the identity theorem equality holds
+on the entire half-disk $\Rea w>\alpha$, giving the extension at
+$s_*+\alpha=s_0$.
+\end{proof}
+
+\parthead{20}{Local and global continuation}
+
+\begin{theorem}[A local criterion]\label{gauss:localcriterion}
+Suppose $A$ extends holomorphically to $\Rea s>\tau$.
+For any $s_0\in\Lambda$, the following are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item[(i)] $A$ extends holomorphically through $s_0$.
+\item[(ii)] On some open disk about $s_0$ the counts $Z_N$ are bounded
+for all sufficiently large $N$.
+\item[(iii)] For some $0<R\le1/4$, \eqref{gauss:local} holds along the
+dyadic indices in $V=B(s_0,R)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Condition (ii) implies (iii) by shrinking the disk. Under (iii),
+Lemmas~\ref{gauss:gain} and~\ref{gauss:inversion} give (i).
+Suppose now that $A$ extends to $B(s_0,\eta)$. We prove local convergence
+of the rows there on a smaller disk, for every large integer $N$.
+
+Choose $0<r<\min(1/4,\eta/4)$ and $\delta=r^2/32$. For
+$|s-s_0|\le\delta/2$, shift \eqref{gauss:perron} at heights
+$|\operatorname{Im}w|\le4$ to $\Rea w=\delta$. Next detour the
+part $|\operatorname{Im}w|\le r$ to $\Rea w=-\delta$. In the first
+rectangle $\Rea(s+w)>\tau$. In the second,
+$|s+w-s_0|\le r+3\delta/2<\eta$. The pole of the kernel contributes
+$A(s)$. On the left segment $\Rea\phi(w)\le\phi(-\delta)<0$.
+On the short horizontals and the remaining portions of $\Rea w=\delta$
+we have $\Rea\phi(w)\le\phi(\delta)-r^2/4<0$. The contours are fixed. Lemma~\ref{gauss:rate}
+bounds the outer horizontals and tails. Thus uniformly on the disk
+$G_N(s)=A(s)+O(\ee^{-ct})$ for some $c>0$.
+
+\begin{center}
+\begin{minipage}{.43\linewidth}
+\centering
+\begin{tikzpicture}[x=1.15cm,y=1cm,font=\small]
+ \fill[wash] (-.80,-1) rectangle (.8,1);
+ \draw[pale,thin] (0,-1.85)--(0,1.85);
+ \draw[pale,thin] (-1.6,0)--(1.7,0);
+ \draw[aside,densely dashed] (.8,-1)--(.8,1);
+ \draw[blue,very thick] (.8,-1.75)--(.8,-1)--(-.8,-1)--(-.8,1)--(.8,1)--(.8,1.75);
+ \draw[blue,very thick,->] (.8,-1.72)--(.8,-1.29);
+ \draw[blue,very thick,->] (.8,1.2)--(.8,1.63);
+ \draw[blue,very thick,->] (-.8,-.4)--(-.8,.29);
+ \draw[blue,very thick,->] (.51,-1)--(-.12,-1);
+ \draw[blue,very thick,->] (-.55,1)--(.12,1);
+ \node[above left=2pt,blue] at (-.8,0) {$-\delta$};
+ \node[above right,aside] at (.8,0) {$\delta$};
+ \node[above left] at (0,1) {$\ii r$};
+ \node[below left] at (0,-1) {$-\ii r$};
+ \fill[rust] (0,0) circle[radius=1.6pt] node[below right,rust] {$0$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.53\linewidth}
+\scap{Figure 4\quad The local detour}\par\small
+\noindent The path in the $w$-plane moves left only for
+$|\operatorname{Im}w|\le r$. The shaded rectangle fits in the region
+where $A(s+w)$ is known. Its width is exaggerated. The choice
+$\delta=r^2/32$ gives $\delta+\delta^2/4<r^2/4$.
+This ensures exponential decay on the short horizontal sides.
+\end{minipage}
+\end{center}
+\noindent Take a smaller disk $D$ about $s_0$ with boundary free of zeros
+of $A$. By Rouch\'e's theorem $Z_N(D)=O(1)$, even if $A(s_0)=0$.
+This proves (ii).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gauss:criterion}]
+Assume \eqref{gauss:sparse}, retaining only dyadic indices. By
+Lemma~\ref{gauss:growth}, $A$ extends to $\Rea s>\tau$.
+Take $s_0=\tau$. Then (iii) holds, and (ii) supplies a disk $D$
+about $\tau$ with bounded counts. Shrink it to lie in $\Omega$.
+For any compact $E$ in the connected open set
+$U=(\Omega\setminus\Lambda)\cup D$, apply \eqref{gauss:sparse}
+to $E\setminus D$ and the disk bound to the rest. As
+$\Omega\setminus U$ has area zero, Lemma~\ref{gauss:growth}
+now gives continuation to $\Omega$.
+
+Local finiteness of $\mathcal Z$ also suffices by Section~\hyperlink{page.16}{16}.
+Conversely, whenever $A$ extends to $\Omega$, \eqref{gauss:power}
+gives locally uniform convergence for all indices. Rouch\'e's theorem
+on small disks gives $Z_N(E)=O_E(1)$ on compact sets by a finite
+covering and recovers every zero with its multiplicity. On compact
+sets avoiding the zeros, the rows are eventually zero-free. Hence
+$\mathcal Z$ is precisely the locally finite zero set of $A$.
+Since \eqref{gauss:exclusion} implies \eqref{gauss:sparse}, this also
+proves the critical-line equivalence.
+\end{proof}
+
+
+\role{Choice of line.}Theorems~\ref{gauss:criterion} and~\ref{gauss:localcriterion}
+hold for any $0<\tau\le1$. Keep the disks inside $\Omega$ by taking
+$R\le\min(1/4,\tau/2)$ in \eqref{gauss:local} and $r<\tau/2$ in the detour.
+Lemma~\ref{gauss:rate} applies with $\beta=\tau$, and reflection and
+inversion use only distances to the line.
+
+\parthead{21}{What failure looks like}
+
+\role{A uniform lower bound.}If $A$ has no holomorphic continuation
+to $\Omega$, there are a compact $E\subset\Omega\setminus\Lambda$,
+a constant $c>0$ and an integer $j\ge1$ such that for infinitely many
+dyadic $N$ we have
+\begin{equation}\label{gauss:failure}
+ Z_N(E)\ge c\,t\qquad\text{for every integer }jt\le d_N\le t^2/j
+\end{equation}
+and all coefficient errors allowed in \eqref{gauss:row}.
+Every fixed admissible degree sequence eventually lies in this range.
+If $A$ extends to $\Rea s>\tau$ but fails to extend through
+$s_0\in\Lambda$, one may take $E$ in the open left half of any
+prescribed disk centred at $s_0$.
+
+Exhaust $\Omega\setminus\Lambda$ by compact sets $E_j$ with
+$E_j\subset\operatorname{int} E_{j+1}$. In the local case exhaust the
+open left half of a concentric subdisk of radius at most $1/4$.
+If the claim failed, for each $j$ and all $m\ge m_j$ we could choose
+a row at $N=2^m$ with $jt\le d_N\le t^2/j$ and $Z_N(E_j)<t/j$.
+Take $m_j$ strictly increasing and use these choices on
+$m_j\le m<m_{j+1}$. Then $d_N/t\to\infty$ and $d_N=o(t^2)$.
+Every compact in the exhausted set lies in some $E_j$. Thus
+\eqref{gauss:sparse} holds, or locally \eqref{gauss:local} for some
+smaller $R$. Theorem~\ref{gauss:criterion} or~\ref{gauss:localcriterion}
+would give the missing continuation.
+
+\role{A pole on the untested line.}Consider the ordinary Dirichlet series
+\[
+ A(s)=\sum_{j\ge0}2^{j/2}(2^j)^{-s}
+     =\frac{1}{1-2^{1/2-s}}\qquad(\Rea s>1/2).
+\]
+Its poles $s_0=1/2+2\pi\ii\ell/\log2$, $\ell\in\Z$, are simple.
+For each pole and each neighbourhood of it, the local version of
+\eqref{gauss:failure} forces a positive multiple of $\log N$ zeros
+in a fixed compact subset of that neighbourhood strictly to the left
+of $\Lambda$ for infinitely many dyadic $N$. The poles themselves lie
+outside every test set.
+
+\role{A zero off the line.}The function $A(s)=1-2^{3/4-s}$ is entire.
+For every sufficiently small closed disk about $3/4$, its Gaussian
+polynomials have exactly one zero there for all large $N$, by
+\eqref{gauss:power} and Rouch\'e's theorem. The count is $o(\log N)$,
+but eventual exclusion fails. Replacing $3/4$ by $1/2$ gives an entire
+sum with zeros only on $\Lambda$ and both tests hold.
+
+\role{Finite rows.}For an ordinary series with uniformly computable $a_n$,
+one may use
+$N=2^m$, $d_N=m\lceil\sqrt m\rceil$ and Gaussian rational
+coefficients within $2^{-m^2}$ of the exact ones. Indeed $d_N/t\to\infty$,
+$d_N=o(t^2)$ and $2^{-m^2}\le\ee^{-t^2}$.
+Only integer comparisons are needed to set degree and precision.
+Starting from $w_N(N)=1/2$, integrate the power series of
+$\ee^{-u^2}$ on a finite interval with its exponential remainder bound.
+For either count it suffices to test
+\[
+ K_k=\left\{s\in\C: 1/k\le\Rea s\le k,\quad
+ |\operatorname{Im}s|\le k,\quad |\Rea s-\tau|\ge1/k\right\},
+ \qquad k=2,3,\ldots .
+\]
+Their interiors exhaust $\Omega\setminus\Lambda$. Since
+$\log(2^m)=m\log2$, condition \eqref{gauss:sparse} on dyadic indices
+becomes the entirely discrete requirement
+\[
+ \forall k\ge2\quad\forall j\ge1\quad\exists m_0\quad
+ \forall m\ge m_0,\qquad j Z_{2^m}(K_k)\le m .
+\]
+For coefficients in $\Q(\ii)$ a lower bound of $\ell$ roots in $K_k$
+is a finite algebraic test. Ask for $s_1,\ldots,s_\ell$ in $K_k$ and a
+polynomial of degree at most $d_N-\ell$ whose product with
+$\prod_{i=1}^\ell(s-s_i)$ is $G_N$. Repetitions encode multiplicity.
+Real quantifier elimination \cite{T} applies for $1\le\ell\le d_N$, treating
+the zero polynomial separately. The eventual conditions remain infinite.
+
+\parthead{22}{Context and scope}
+
+\role{Classical background.}Jentzsch proved that each point on a finite
+circle of convergence is a limit point of zeros of sections \cite[Chapter~II, \S1, p.~227]{J}.
+Szeg\H{o}'s distribution theorem supplies the angular refinement
+\cite{S,F}. Our proof follows the reciprocal-root method in
+\cite[Sections~3.2--3.3]{F}, allowing the coefficients to vary by row.
+One can also apply the deterministic estimates in \cite[Theorems~2
+and~3]{HN} to $Q_n(Rz)$ on the subsequence of Theorem~\ref{js}.
+Its coefficient sum in absolute value is
+$\exp(o(n))$ by the bounds in Sections~\hyperlink{page.5}{5} and~\hyperlink{page.6}{6} and Cauchy's estimate for
+$U_n$ at radius $R<r<1$. Both endpoint coefficients have logarithmic
+modulus $o(n)$. See \cite{BSS,AB} for the wider approximation theory.
+
+Li-type criteria use coefficients associated with completed functions
+\cite{L}. Here the polynomial is formed directly from local factors.
+In the class $|b_v|\le1$ no finite list of rows suffices. Over $\Q$ set
+all $b_p=0$ up to the largest cutoff in the list. A zero tail gives
+$L=1$, while a tail of ones gives $\zeta$ times finitely many factors
+$1-p^{-s}$ and retains the pole at one. This argument concerns arbitrary
+bounded data and makes no undecidability assertion about H2.
+
+\role{Growth and local counts.}Ganelius \cite[\S6.3, Lemma~II]{Ga}
+propagates bounds on $\log^+$ from small zero counts.
+To recover $v_N\to0$ locally uniformly on $U$ in Lemma~\ref{gauss:growth},
+choose bounded domains $D_0\Subset C\Subset D\Subset W\Subset U$,
+where $\Subset$ denotes compact containment. Put
+$\lambda_N=\sup_W\log |G_N|$. Then $\lambda_N=O(t)$ and $\lambda_N$
+is bounded below. Pass to subsequences where $\lambda_N/t$ converges.
+A zero limit suffices directly. For a positive limit, $Z_N(D)=o(\lambda_N)$
+by the bound on $\overline D$. Since $G_N\to A$ uniformly on
+$\overline D_0$ we have $\inf_{D_0}|G_N|\ge c>0$ for all large $N$. His lemma thus applies from $D_0$ to $C$.
+These cases exhaust the possible limits. Our proof also tracks the
+signed logarithms needed for reflection.
+
+\role{The polynomial statement.}Fix $a>1/2$. Suppose polynomials $q$
+of degree $m\to\infty$ have constant terms tending in modulus to $c>0$
+and leading coefficients with $m$th root of the modulus tending to
+$\rho>1$. Suppose also that for every $B>\rho$ there is $C_B>0$
+such that eventually $|[z^j]q|\le C_B B^j$ for all $j$.
+Then for some fixed $k\ge2$ and $\delta>0$ at least $\delta m$ roots
+lie in $E_k$ for every sufficiently late polynomial.
+
+Indeed the coefficient bound and the lower bound on $|q(0)|$ give
+a common zero-free disk around zero by summing a geometric series.
+On $|z|=1/\rho$ we have $|q(z)|\le C_B(m+1)(B/\rho)^m$.
+Letting $B\downarrow\rho$ after taking $m$th roots gives the bound
+needed in \eqref{jensen}. The leading coefficient supplies
+\eqref{meanlog}, and the first two Newton sums are bounded. Section~\hyperlink{page.8}{8}
+now proves the assertion.
+
+\role{Formal scope.}A separate Lean 4.33.1 supplement treats the
+two-moment argument and the preceding polynomial implication
+(\code{EulerSections.eventually_fixed_test}). This paper gives
+ordinary mathematical proofs. No formal verification of the full
+criteria or the Gaussian argument is claimed.
+
+\role{Contributions.}Jonathan Radeck
+(\href{https://github.com/JonRad2001}{@JonRad2001}) led the project.
+Gemini 4 Neon suggested the reflection argument. GPT-6.3 Astra in Codex
+developed the criteria and proofs, including the local inversion of
+the dyadic samples, wrote the paper and prepared the figure checks.
+The \href{https://github.com/JonRad2001/euler-sections}{source repository}
+provides the build and finite checks. No human peer review is claimed.
+
+\parthead{23}{References}
+
+\begingroup
+\renewcommand{\section}[2]{}%
+\begin{thebibliography}{OMA}
+\normalsize\setlength{\itemsep}{4pt}
+\bibitem[J]{J} R.~Jentzsch.
+\href{https://doi.org/10.1007/BF02422945}{\emph{Untersuchungen zur Theorie der Folgen analytischer Funktionen}}.
+Acta Math. \textbf{41} (1916), 219--251.
+\href{https://archive.ymsc.tsinghua.edu.cn/pacm_download/117/5285-11511_2006_Article_BF02422945.pdf\#page=9}{Chapter~II, \S1, p.~227}.
+\bibitem[S]{S} G.~Szeg\H{o}. \emph{\"Uber die Nullstellen von Polynomen, die in einem Kreise gleichm\"a\ss ig konvergieren}.
+Sitzungsber. Berliner Math. Ges. \textbf{21} (1922), 59--64.
+\bibitem[F]{F} J.~L.~Fern\'andez.
+\href{https://doi.org/10.1007/s40315-017-0200-8}{\emph{Zeros of sections of power series: deterministic and random}}.
+Comput. Methods Funct. Theory \textbf{17} (2017), 463--486.
+\href{https://arxiv.org/pdf/1507.02843}{arXiv:1507.02843}, Theorem~2.1 and pp.~6--7.
+\bibitem[HN]{HN} C.~P.~Hughes and A.~Nikeghbali.
+\href{https://doi.org/10.1112/S0010437X07003302}{\emph{The zeros of random polynomials cluster uniformly near the unit circle}}.
+Compos. Math. \textbf{144} (2008), 734--746, especially p.~735.
+\bibitem[BSS]{BSS} H.-P.~Blatt, E.~B.~Saff and M.~Simkani.
+\href{https://doi.org/10.1112/jlms/s2-38.2.307}{\emph{Jentzsch--Szeg\H{o} type theorems for the zeros of best approximants}}.
+J. London Math. Soc. (2) \textbf{38} (1988), 307--316.
+\bibitem[AB]{AB} V.~V.~Andrievskii and H.-P.~Blatt.
+\href{https://doi.org/10.1007/978-1-4757-4999-1}{\emph{Discrepancy of Signed Measures and Polynomial Approximation}}.
+Springer, 2002, Chapter~2.
+\bibitem[L]{L} J.~C.~Lagarias.
+\href{https://doi.org/10.5802/aif.2311}{\emph{Li coefficients for automorphic $L$-functions}}.
+Ann. Inst. Fourier \textbf{57} (2007), 1689--1740, Section~1.
+\bibitem[T]{T} A.~Tarski.
+\href{https://math.uchicago.edu/~shmuel/lg-readings/Tarski\%27s\%20original\%20paper.pdf}{\emph{A Decision Method for Elementary Algebra and Geometry}}.
+Revised edition, 1951, Theorem~31.
+\bibitem[G]{Ga} T.~Ganelius.
+\href{https://doi.org/10.1007/BF02589280}{\emph{Sequences of analytic functions and their zeros}}.
+Ark. Mat. \textbf{3} (1954), 1--50.
+\href{https://archive.ymsc.tsinghua.edu.cn/pacm_download/116/6902-11512_2007_Article_BF02589280.pdf\#page=33}{\S6.3, pp.~33--37}, especially Lemma~II on p.~34.
+\bibitem[B]{GaussBornemann} F.~Bornemann.
+\href{https://doi.org/10.1007/s40315-022-00468-y}{\emph{A Jentzsch-theorem for Kapteyn, Neumann and general Dirichlet series}}.
+Comput. Methods Funct. Theory \textbf{23} (2023), 723--739.
+\href{https://arxiv.org/pdf/2107.07207v2\#page=8}{arXiv:2107.07207v2}, Theorem~3 and Table~1 on pp.~8--9.
+\bibitem[P]{GaussPlatt} D.~J.~Platt.
+\href{https://doi.org/10.1090/S0025-5718-2014-02884-6}{\emph{Computing $\pi(x)$ analytically}}.
+Math. Comp. \textbf{84} (2015), 1521--1535.
+\href{https://arxiv.org/pdf/1203.5712v3\#page=3}{arXiv:1203.5712v3}, (3.3) on p.~3.
+\bibitem[DS]{GaussRiesz} A.~Defant and I.~Schoolmann.
+\href{https://doi.org/10.1007/s43037-022-00184-8}{\emph{Holomorphic functions of finite order generated by Dirichlet series}}.
+Banach J. Math. Anal. \textbf{16} (2022), Art.~33.
+\href{https://arxiv.org/pdf/2107.10153v2\#page=24}{arXiv:2107.10153v2}, Corollary~3.8 on p.~24.
+\bibitem[OMA]{OMA} kimihiro64. Open Math Agents. The rank-one reduction, revision \code{9aa97e742e}.\\
+\href{https://github.com/lefttosolve2/open-math-agents/blob/9aa97e742ec3df52bce6723c93deeb129c167399/reductions/wp-grand-riemann-hypothesis.R1.H1.R2.lean\#L38-L58}{\code{wp-grand-riemann-hypothesis.R1.H1.R2}, lines 38--58}.
+\href{https://github.com/lefttosolve2/open-math-agents/blob/9aa97e742ec3df52bce6723c93deeb129c167399/statements/wp-grand-riemann-hypothesis.lean\#L119-L146}{Local predicates, lines 119--146} and
+\href{https://github.com/lefttosolve2/open-math-agents/blob/9aa97e742ec3df52bce6723c93deeb129c167399/statements/wp-grand-riemann-hypothesis.lean\#L209-L216}{smoothness, lines 209--216}.
+\bibitem[R]{R} J.~Radeck.
+\href{https://isitsolved.com/journal/2612.02142/boundary-limits-and-weighted-rigidity-for-rank-one-hecke}{\emph{Boundary limits and weighted rigidity for rank-one Hecke characters}}.
+Is it solved?, iis:2612.02142 (2026), Sections~1--2 and~9--10.
+\end{thebibliography}
+\endgroup
+\end{document}

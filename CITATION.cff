@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using the manuscript or checks."
+type: software
+title: "Zeros of polynomial approximations to Euler products and Dirichlet series"
+version: "1"
+date-released: "2026-12-31"
+authors:
+  - family-names: Radeck
+    given-names: Jonathan
+    website: "https://github.com/JonRad2001"
+license: Apache-2.0
+repository-code: "https://github.com/JonRad2001/euler-sections"
+abstract: >-
+  For a nonzero Dirichlet series converging absolutely to the right of one,
+  Gaussian polynomial sections characterize holomorphic continuation to the
+  right half-plane by sublogarithmic zero counts on compact sets off the
+  critical line. Eventual exclusion on these sets characterizes continuation
+  with every zero on the critical line. A local criterion
+  detects singularities on the line. A second test for Euler products
+  permits uniformly vanishing coefficient errors. These equivalences
+  leave the rank-one assertion H2 open.
+keywords:
+  - Dirichlet series
+  - holomorphic continuation
+  - analytic number theory
+  - Euler products
+  - Hecke characters
+  - polynomial zeros
+  - Jentzsch-Szegő theorem
+preferred-citation:
+  type: report
+  title: "Zeros of polynomial approximations to Euler products and Dirichlet series"
+  authors:
+    - family-names: Radeck
+      given-names: Jonathan
+  year: 2026
+  version: "1"
+  url: "https://github.com/JonRad2001/euler-sections"
+  notes: >-
+    Preprint, 31 December 2026. Project led by Jonathan Radeck.
+    Gemini 4 Neon suggested the reflection argument. GPT-6.3 Astra in
+    Codex developed the criteria and proofs, including local inversion,
+    wrote the paper and prepared the figure checks. See Section 22.
