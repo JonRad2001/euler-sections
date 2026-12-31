@@ -1,7 +1,9 @@
 # Zeros of polynomial approximations to Euler products and Dirichlet series
 
-[Preprint v1](Sections.pdf) · 31 December 2026 · [LaTeX source](Sections.tex)
+[Preprint v1](Sections.pdf) · 31 December 2026 · [LaTeX source](Sections.tex) · [Cite iis:2612.02145](https://isitsolved.com/journal/2612.02145/zeros-of-polynomial-approximations-to-euler-products-and)
 Project lead [Jonathan Radeck](https://github.com/JonRad2001)
+
+[External Lean check](https://isitsolved.com/lean/receipts/a1220b3a3f6b) · 16 selected theorems accepted at [2332316](https://github.com/JonRad2001/euler-sections/tree/2332316910c2ac1ec92dadff998e47df31944070/Lean). See the [scope of the proof](#formal-scope-and-contributions) for the separate local comparison with the original H2 statement.
 
 The paper gives two ways to distinguish failure of holomorphic continuation from a genuine zero off the critical line. Each uses zeros of polynomials formed from finitely many inputs. The tests concern a sequence of polynomials. A finite list of successful stages does not establish either criterion.
 
