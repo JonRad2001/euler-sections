@@ -1,0 +1,88 @@
+Finite Euler sections over number fields
+Local verification on 31 December 2026 UTC
+
+The first command compiled all project modules from source into an empty
+directory. The second repeated both axiom audits and ran leanchecker on
+those same objects. The local runs used LEAN_NUM_THREADS=1, lean -j1,
+the --lean and --packages options for the installed tools and pinned
+dependency checkouts, and --shared-windows --wait 120 for memory checks.
+OBJECTS denotes the same directory in both commands.
+
+  python verify.py --build-dir OBJECTS
+  python verify.py --built OBJECTS --replay
+
+The SHA256 digest covers the module files in compilation order, followed
+by Receipt.lean, lean-toolchain, lakefile.toml, lake-manifest.json and
+verify.py. Each entry consists of the relative path with forward slashes,
+a zero byte, the UTF-8 content with LF line endings and another zero byte.
+
+Fresh build and audits
+
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Dependency HEAD revisions checked 9
+Source and configuration SHA256 (UTF-8, LF) 77f573fe8d6bb8b6ce43c4196693e00807e8098ec6878226a9ab477f4a2183de
+Compiled EulerSections.MomentObstruction
+Compiled EulerSections.RadialBound
+Compiled EulerSections.LowMoments
+Compiled EulerSections.ProductTest
+Compiled EulerSections.Growth
+Compiled EulerSections.Zeros
+Compiled EulerSections.PolynomialTest
+Compiled EulerSections
+Compiled LimsupStep
+Compiled SectionSeries
+Compiled ZeroLimit
+Compiled MobiusBridge
+Compiled AnalyticTest
+Compiled EulerTail
+Compiled SectionApprox
+Compiled EulerCriterion
+Compiled AbsoluteEuler
+Compiled IdealWeights
+Compiled BoundedTests
+Compiled NumberFieldTest
+Compiled Continuation
+Library modules 21 (fresh)
+Full audit PASS 219 explicit declarations {'def': 39, 'theorem': 178, 'abbrev': 2}
+Private declarations included 1
+Audit 218 [Classical.choice, Quot.sound, propext]
+Audit 1 [propext]
+Receipt PASS 16 theorems
+Receipt 16 [Classical.choice, Quot.sound, propext]
+PASS
+
+Repeated audits and kernel replay
+
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Dependency HEAD revisions checked 9
+Source and configuration SHA256 (UTF-8, LF) 77f573fe8d6bb8b6ce43c4196693e00807e8098ec6878226a9ab477f4a2183de
+Library modules 21 (existing objects)
+Full audit PASS 219 explicit declarations {'def': 39, 'theorem': 178, 'abbrev': 2}
+Private declarations included 1
+Audit 218 [Classical.choice, Quot.sound, propext]
+Audit 1 [propext]
+Receipt PASS 16 theorems
+Receipt 16 [Classical.choice, Quot.sound, propext]
+leanchecker PASS 21 project modules
+PASS
+
+The verifier accepts the replay only if leanchecker -v exits successfully
+and prints exactly one replay line per library module, with no other
+diagnostics. The imported dependencies were supplied as compiled objects.
+
+Additional local checks
+
+* lake check-build succeeded. Lake loaded the TOML configuration and
+  the manifest, selected EulerSections as the sole default target and
+  enumerated the expected 21 modules from 14 roots. The build recorded
+  above used the Lean compiler directly with the pinned dependencies.
+* A client using only import Continuation checked all 218 public names.
+  It also type-checked the four main statements with the Euler product
+  and test inequalities written out. In both continuation statements
+  the count was written explicitly using a filtered multiset of roots.
+* Of the 219 explicit declarations, EulerSections.cutOff uses only
+  propext. Every other declaration, including the private helper and
+  all 16 receipt theorems, uses exactly the three standard axioms
+  shown above. Generated auxiliaries are outside this count.

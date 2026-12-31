@@ -89,6 +89,12 @@ For $a=8$ the set $E_5$ is exactly $|z|\le4/5$. Section 11 proves analytically t
 
 ## Formal scope and contributions
 
-A separate Lean 4.33.1 supplement treats the two-moment argument and the polynomial implication stated in Section 22 (`EulerSections.eventually_fixed_test`). The paper gives ordinary mathematical proofs. No formal verification of the full criteria or the Gaussian argument is claimed.
+The [Lean 4.33.1 supplement](Lean/README.md) extends the checks described in Section 22 of the [original preprint](https://github.com/JonRad2001/euler-sections/releases/tag/preprint-20261231-f2d8659be5). The manuscript and the examples in that release are unchanged.
+
+* **Theorem A.** [NumberFieldTest.lean](Lean/NumberFieldTest.lean) proves that eventual exclusion of roots from every fixed test set is equivalent to holomorphic continuation with all zeros on the critical line.
+* **Continuation alone.** [Continuation.lean](Lean/Continuation.lean) proves the corresponding equivalence with sublinear counts of roots, including multiplicity. Both results allow coefficient errors tending uniformly to zero within the rows.
+* **Theorem C.** The [separate comparison](Comparison/README.md) imports the original H2 statement from Open Math Agents. Lean checks that, for every fixed positive integer $d$, H2 is equivalent to the test for the full family of admissible data. This comparison uses external definitions and has its [own local verification record](Comparison/Verification.txt).
+
+The [library audit](Lean/Verification.txt) covers 21 modules with 219 explicitly named declarations, including 178 theorems. [Sixteen selected theorems](Lean/Receipt.lean) use a single public import. The Gaussian criteria have paper proofs. The question of whether every admissible tuple passes every test eventually remains open.
 
 Jonathan Radeck led the project. Gemini 4 Neon suggested the reflection argument. GPT-6.3 Astra in Codex developed the criteria and proofs, including the local inversion of dyadic samples, wrote the paper and prepared the figure checks. No human peer review is claimed. [CITATION.cff](CITATION.cff) records the citation information.

@@ -1,0 +1,36 @@
+Theorem C. Offline comparison with OMA.R_wp_grand_riemann_hypothesis_R1_H1_R2.H2
+Python 3.13.17 Windows LEAN_NUM_THREADS=1
+Mathlib revision in the FC manifest 0df444a360eaa60ab8c11dca51a86af692955474
+SHA-256 input NumberFieldTest.lean 996d1e2a4ed710bacd34c426853adc3664bd7d8c3c52b02d45be35e6328ddc44
+SHA-256 import NumberFieldTest.olean 3003dc257e5f9cd377a271843abfb0f9917deb9e2b84cd2232fa8b9bef820cd0
+OMA source reference 9aa97e742ec3df52bce6723c93deeb129c167399
+SHA-256 OMA and FC statements/wp-grand-riemann-hypothesis.lean 490ce8815a9ee7a7255918bdec644ffb4a5530d1251277a60c563940af54fd87
+SHA-256 import OMAStatements/S_wp_grand_riemann_hypothesis.olean 1fd32eda45c56e6eb162b8ca6f21563e1f9916fe4daeba9355fab57ee4621793
+SHA-256 OMA and FC reductions/wp-grand-riemann-hypothesis.R1.lean 1e68832325a3469fbdb780fcf53ad1e80b040ec21a89027b6b9d523c56f77498
+SHA-256 import OMAReductions/R_wp_grand_riemann_hypothesis_R1.olean 7451592ef6e1ae16268b392061bf030718c7b5adce36ee2a0ff0cf3363801fe4
+SHA-256 OMA and FC reductions/wp-grand-riemann-hypothesis.R1.H1.R2.lean 50dbb65f8527e9394cd27e68a749d7c2dc54c066a77d02fcfea6a883a3b436b2
+SHA-256 import OMAReductions/R_wp_grand_riemann_hypothesis_R1_H1_R2.olean f1ce572346c4d4640f3cbcbdd13a03e5ca51e9f281418018d0d660b3e7255823
+SHA-256 H2Sections.lean d9e72299ae9dc35d454eade1f00cb0aa37dc01ccac8dcadd05431ce31307e335
+SHA-256 Receipt.lean 3e360e1a033e1be992b2b59444275b5299b7ad25683076a0cbc5c51199558daf
+PASS. Full reference expression and both copies of the original premise list match.
+Windows commit headroom (MiB) 15564 other Lean processes 0
+$ lean -j1 --version
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Exit code 0 elapsed seconds 0.07
+Windows commit headroom (MiB) 15592 other Lean processes 0
+$ lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -o H2Sections.olean H2Sections.lean
+Exit code 0 elapsed seconds 20.54
+Windows commit headroom (MiB) 15512 other Lean processes 0
+$ lean -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false Receipt.lean
+EulerSections.oma_h2_iff (d : ℕ) (hd : 0 < d) : OMA.R_wp_grand_riemann_hypothesis_R1_H1_R2.H2 ↔ OMAH2Sections d
+'OMA.R_wp_grand_riemann_hypothesis_R1_H1_R2.H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSections.theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSections.OMAH2Sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EulerSections.oma_h2_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2SectionsCheck.originalStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2SectionsCheck.polynomialStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2SectionsCheck.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H2SectionsCheck.positiveThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0 elapsed seconds 20.9
+PASS. Theorem C, original H2, expanded polynomial test, cutoff, threshold and eight axiom reports.
+This checks the equivalence. The two equivalent assertions remain open.

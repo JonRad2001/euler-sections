@@ -1,0 +1,18 @@
+Zeros of polynomial approximations to Euler products and Dirichlet series
+Copyright 2026 Jonathan Radeck (@JonRad2001)
+AI-assisted formalization under the Apache License, Version 2.0.
+
+The source of the finite Euler sections library is in Lean/.
+IdealWeights.lean adapts the definitions of finite places, omitted places
+and residue field sizes in the following project. AbsoluteEuler.lean
+generalizes its product convergence and differentiation arguments.
+
+Boundary poles and partial Euler products
+Project initiated and owned by Jonathan Radeck (@JonRad2001), 2026.
+AI-assisted formalization. See Beitraege.md for provenance.
+https://github.com/JonRad2001/hecke-rank-one/tree/65b154eff6c1ca2d8508492467001c3cb14e2e00
+
+Left to Solve (https://lefttosolve.com)
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+See Comparison/NOTICE for the statement authors, upstream notices and the
+scope of the comparison. The Lean/ library itself does not import it.
